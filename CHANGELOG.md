@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+- **Antes de publicar:** fazer backup do banco. A migração V18 apaga a coluna `automatico_desde` de `gastos_recorrentes`.
+- Nenhum recorrente é lançado sozinho: toda data fica pendente até ser lançada, vinculada ou pulada. Sai o agendamento que lançava os de valor fixo.
+- `lancamentoAutomatico` sai do corpo de `POST`/`PUT /recorrentes` (se vier, é ignorado), da resposta dos recorrentes e de `GET /recorrentes/pendentes`. Os gastos já lançados sozinhos continuam com `lancadoAutomaticamente`.
+- A propriedade que liga os agendamentos passa a ser `api.agendamento.ativo` (`AGENDAMENTO_ATIVO`, padrão `true`), no lugar de `api.recorrentes.lancamento-automatico`.
+
 ## 2.8.1
 - Limpeza interna: as entidades não têm mais setters e mudam por métodos com nome (`alterar`, `pagarCom`, `renomear`…); a regra de acesso à conta saiu do filtro para um service; a situação dos recorrentes saiu da resposta para o modelo; `Optional` no lugar de null em pontos internos; mais testes. Sem mudança na API nem no banco.
 
