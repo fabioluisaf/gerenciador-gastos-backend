@@ -61,9 +61,6 @@ public record SalvarRecorrenteBody(
 	@JsonDeserialize(using = DataDeserializer.class)
 	LocalDate fim,
 
-	@NotNull
-	Boolean lancamentoAutomatico,
-
 	@Size(max = 255)
 	String grupoPlanejamento
 ) {

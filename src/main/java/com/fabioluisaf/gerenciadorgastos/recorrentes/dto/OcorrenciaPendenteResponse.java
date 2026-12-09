@@ -12,13 +12,10 @@ public record OcorrenciaPendenteResponse(
 	UUID recorrenteId,
 
 	@JsonSerialize(using = DataSerializer.class)
-	LocalDate data,
-
-	boolean lancamentoAutomatico
+	LocalDate data
 ) {
 
 	public static OcorrenciaPendenteResponse from(OcorrenciaPendente ocorrencia) {
-		return new OcorrenciaPendenteResponse(
-				ocorrencia.recorrente().getId(), ocorrencia.data(), ocorrencia.lancamentoAutomatico());
+		return new OcorrenciaPendenteResponse(ocorrencia.recorrente().getId(), ocorrencia.data());
 	}
 }

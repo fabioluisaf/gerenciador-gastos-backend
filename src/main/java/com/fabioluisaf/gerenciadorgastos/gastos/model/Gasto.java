@@ -117,10 +117,6 @@ public class Gasto extends EntidadeDaConta {
 		this.realizado = realizado;
 	}
 
-	public void marcarLancadoAutomaticamente() {
-		lancadoAutomaticamente = true;
-	}
-
 	@PrePersist
 	@PreUpdate
 	void definirTipoMetodoPagamento() {

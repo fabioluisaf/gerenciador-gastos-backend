@@ -101,7 +101,7 @@ public class RecorrenteService {
 		final var recorrente = new GastoRecorrente();
 		recorrente.definirAgenda(request.agenda(), request.inicio().isAfter(hoje) ? request.inicio() : hoje);
 
-		return salvar(recorrente, request, hoje);
+		return salvar(recorrente, request);
 	}
 
 	@Transactional
@@ -126,7 +126,7 @@ public class RecorrenteService {
 			recorrente.definirAgenda(request.agenda(), request.inicio());
 		}
 
-		return salvar(recorrente, request, hoje);
+		return salvar(recorrente, request);
 	}
 
 	@Transactional
@@ -142,11 +142,10 @@ public class RecorrenteService {
 
 		return recorrente.datasEntre(inicio, fim).stream()
 				.filter(data -> !resolvidaPorData.getOrDefault(data, false))
-				.map(data -> new OcorrenciaPendente(recorrente, data,
-						recorrente.isLancamentoAutomaticoEm(data) && !resolvidaPorData.containsKey(data)));
+				.map(data -> new OcorrenciaPendente(recorrente, data));
 	}
 
-	private GastoRecorrente salvar(GastoRecorrente recorrente, SalvarRecorrenteBody request, LocalDate hoje) {
+	private GastoRecorrente salvar(GastoRecorrente recorrente, SalvarRecorrenteBody request) {
 		recorrente.alterar(new DadosRecorrente(
 				request.nome().strip(),
 				request.valor(),
@@ -157,10 +156,8 @@ public class RecorrenteService {
 				request.fim(),
 				metodoPagamentoService.buscarEntidadePorId(request.metodoPagamentoId())
 		));
-		recorrente.definirLancamentoAutomatico(request.lancamentoAutomatico(), hoje);
 
 		final var salvo = recorrenteRepository.saveAndFlush(recorrente);
-		ocorrenciaService.lancarAutomaticas(salvo, hoje);
 		faturasDosRecorrentes.criar(listarPendentes(salvo, ocorrenciaRepository.listarPorRecorrente(salvo.getId()),
 				faturasDosRecorrentes.primeiroDia(), faturasDosRecorrentes.ultimoDia()));
 

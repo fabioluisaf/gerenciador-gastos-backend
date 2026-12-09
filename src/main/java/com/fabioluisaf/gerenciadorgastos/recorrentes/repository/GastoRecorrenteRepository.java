@@ -18,9 +18,6 @@ public interface GastoRecorrenteRepository extends JpaRepository<GastoRecorrente
 	@EntityGraph(attributePaths = { "metodoPagamento", "metodoPagamento.instituicaoFinanceira" })
 	List<GastoRecorrente> findAllByOrderByNome();
 
-	@Query("select r.id from GastoRecorrente r where r.automaticoDesde is not null")
-	List<UUID> listarIdsAutomaticos();
-
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select r from GastoRecorrente r where r.id = :id")
 	Optional<GastoRecorrente> buscarBloqueando(UUID id);

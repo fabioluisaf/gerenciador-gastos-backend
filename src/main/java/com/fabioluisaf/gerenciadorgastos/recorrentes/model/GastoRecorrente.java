@@ -72,9 +72,6 @@ public class GastoRecorrente extends EntidadeDaConta {
 	@Column(name = "acompanhar_desde", nullable = false)
 	private LocalDate acompanharDesde;
 
-	@Column(name = "automatico_desde")
-	private LocalDate automaticoDesde;
-
 	public Agenda getAgenda() {
 		return new Agenda(frequencia, intervalo, diasSemana, inicio);
 	}
@@ -96,22 +93,6 @@ public class GastoRecorrente extends EntidadeDaConta {
 		this.diasSemana = agenda.diasSemana();
 		this.inicio = agenda.inicio();
 		this.acompanharDesde = acompanharDesde;
-	}
-
-	public void definirLancamentoAutomatico(boolean automatico, LocalDate hoje) {
-		if (!automatico || valorEstimado) {
-			automaticoDesde = null;
-		} else if (automaticoDesde == null) {
-			automaticoDesde = hoje;
-		}
-	}
-
-	public boolean isLancamentoAutomatico() {
-		return automaticoDesde != null;
-	}
-
-	public boolean isLancamentoAutomaticoEm(LocalDate data) {
-		return automaticoDesde != null && !data.isBefore(automaticoDesde);
 	}
 
 	public boolean aconteceEm(LocalDate data) {

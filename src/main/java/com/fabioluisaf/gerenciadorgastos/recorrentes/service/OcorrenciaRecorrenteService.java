@@ -1,10 +1,8 @@
 package com.fabioluisaf.gerenciadorgastos.recorrentes.service;
 
 import java.math.BigDecimal;
-import java.time.Clock;
 import java.time.LocalDate;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,7 +29,6 @@ public class OcorrenciaRecorrenteService {
 	private final GastoRecorrenteRepository recorrenteRepository;
 	private final OcorrenciaRecorrenteRepository ocorrenciaRepository;
 	private final GastoService gastoService;
-	private final Clock relogio;
 
 	public Gasto lancar(UUID recorrenteId, LocalDate data, LancarOcorrenciaBody request) {
 		final var ocorrencia = bloquearPendente(recorrenteId, data);
@@ -76,29 +73,6 @@ public class OcorrenciaRecorrenteService {
 		final var ocorrencia = buscarNaoResolvida(recorrente, data);
 		ocorrencia.lancar(gasto);
 		ocorrenciaRepository.save(ocorrencia);
-	}
-
-	public void lancarAutomaticas(UUID recorrenteId) {
-		lancarAutomaticas(bloquear(recorrenteId), LocalDate.now(relogio));
-	}
-
-	void lancarAutomaticas(GastoRecorrente recorrente, LocalDate hoje) {
-		if (!recorrente.isLancamentoAutomatico()) {
-			return;
-		}
-		final var registradas = ocorrenciaRepository.listarPorRecorrente(recorrente.getId()).stream()
-				.map(OcorrenciaRecorrente::getData)
-				.collect(Collectors.toSet());
-
-		for (final var data : recorrente.datasEntre(recorrente.getAutomaticoDesde(), hoje)) {
-			if (!registradas.contains(data)) {
-				final var gasto = criarGasto(recorrente, recorrente.getValor(), data);
-				gasto.marcarLancadoAutomaticamente();
-				final var ocorrencia = new OcorrenciaRecorrente(recorrente, data);
-				ocorrencia.lancar(gasto);
-				ocorrenciaRepository.save(ocorrencia);
-			}
-		}
 	}
 
 	private Gasto criarGasto(GastoRecorrente recorrente, BigDecimal valor, LocalDate data) {

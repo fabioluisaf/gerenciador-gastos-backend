@@ -34,9 +34,9 @@ api:
   versao: ${VERSAO_APP:}
   # Fuso usado para saber que dia é hoje (o servidor pode estar em UTC)
   fuso-horario: ${FUSO_HORARIO:America/Sao_Paulo}
-  recorrentes:
-    # Lança sozinho os gastos recorrentes de valor fixo
-    lancamento-automatico: ${LANCAMENTO_AUTOMATICO:true}
+  agendamento:
+    # Tarefas periódicas, como criar as faturas previstas dos recorrentes
+    ativo: ${AGENDAMENTO_ATIVO:true}
   identidade:
     # Quem diz quem é o usuário: "tailscale" (cabeçalhos do tailscale serve) ou "fixo" (só para desenvolvimento)
     provedor: ${PROVEDOR_IDENTIDADE:tailscale}

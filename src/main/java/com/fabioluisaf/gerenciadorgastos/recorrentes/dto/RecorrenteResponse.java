@@ -43,8 +43,6 @@ public record RecorrenteResponse(
 	@JsonSerialize(using = DataSerializer.class)
 	LocalDate fim,
 
-	boolean lancamentoAutomatico,
-
 	@JsonSerialize(using = DataSerializer.class)
 	LocalDate proximaData,
 
@@ -70,7 +68,6 @@ public record RecorrenteResponse(
 				entidade.getAgenda().diasSemana(),
 				entidade.getInicio(),
 				entidade.getFim(),
-				entidade.isLancamentoAutomatico(),
 				situacao.proximaData(),
 				situacao.pendentes(),
 				aumento(situacao.aumento()),

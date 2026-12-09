@@ -4,5 +4,5 @@ import java.time.LocalDate;
 
 import com.fabioluisaf.gerenciadorgastos.recorrentes.model.GastoRecorrente;
 
-public record OcorrenciaPendente(GastoRecorrente recorrente, LocalDate data, boolean lancamentoAutomatico) {
+public record OcorrenciaPendente(GastoRecorrente recorrente, LocalDate data) {
 }

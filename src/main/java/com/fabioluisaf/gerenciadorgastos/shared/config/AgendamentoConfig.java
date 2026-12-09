@@ -6,6 +6,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @Configuration(proxyBeanMethods = false)
 @EnableScheduling
-@ConditionalOnProperty("api.recorrentes.lancamento-automatico")
+@ConditionalOnProperty("api.agendamento.ativo")
 public class AgendamentoConfig {
 }
