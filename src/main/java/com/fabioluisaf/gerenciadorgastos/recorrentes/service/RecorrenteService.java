@@ -39,7 +39,6 @@ public class RecorrenteService {
 
 	private final GastoRecorrenteRepository recorrenteRepository;
 	private final OcorrenciaRecorrenteRepository ocorrenciaRepository;
-	private final OcorrenciaRecorrenteService ocorrenciaService;
 	private final MetodoPagamentoService metodoPagamentoService;
 	private final GrupoPlanejadoService grupoPlanejadoService;
 	private final FaturasDosRecorrentes faturasDosRecorrentes;
