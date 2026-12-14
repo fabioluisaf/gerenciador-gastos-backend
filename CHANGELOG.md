@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.9.1
+- Limpeza interna: sai do service dos recorrentes uma dependência que ficou sem uso na 2.9.0. Sem mudança na API nem no banco.
+
 ## 2.9.0
 - **Antes de publicar:** fazer backup do banco. A migração V18 apaga a coluna `automatico_desde` de `gastos_recorrentes`.
 - Nenhum recorrente é lançado sozinho: toda data fica pendente até ser lançada, vinculada ou pulada. Sai o agendamento que lançava os de valor fixo.
