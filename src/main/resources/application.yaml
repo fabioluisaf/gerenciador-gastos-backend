@@ -6,7 +6,11 @@ server:
   port: ${PORTA_APP:8080}
   shutdown: graceful
   # Respeita os cabeçalhos X-Forwarded-* do nginx (o frontend expõe a API em /api)
-  forward-headers-strategy: framework
+  request:
+    header:
+      forwarded:
+        strategy: framework
+        use-prefix: true
 
 spring:
   application:

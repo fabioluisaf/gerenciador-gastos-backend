@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.3
+- Spring Boot atualizado de 4.1.3 para 4.2.1, springdoc de 3.2.0 para 3.3.0 e `fab-io-spring-boot-starter` para 1.1.0. Sem mudança na API nem no banco.
+- `server.forward-headers-strategy` vira `server.request.header.forwarded.strategy`, com `use-prefix: true`: a 4.2 passou a ignorar o `X-Forwarded-Prefix` por padrão, e sem isso o `Location` das respostas 201 perderia o `/api` do nginx. Um teste cobre esse caso.
+
 ## 2.9.2
 - Respostas, erros, identidade, relógio e `EntidadeBase` passam a vir do `fab-io-spring-boot-starter` 1.0.0 (GitHub Packages), compartilhado com o alongamentos. Sem mudança na API nem no banco: as propriedades continuam em `api.*`.
 - O log ao subir passa a ser `gerenciador-gastos versão X.Y.Z` (vem do `spring.application.name`).
