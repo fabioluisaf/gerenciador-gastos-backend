@@ -5,5 +5,5 @@ import java.util.List;
 
 public interface PlanejadosPrevistos {
 
-	List<PlanejadoPrevisto> listar(LocalDate inicio, LocalDate fim);
+  List<PlanejadoPrevisto> listar(LocalDate inicio, LocalDate fim);
 }

@@ -1,8 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.contas.dto;
 
+import com.fabioluisaf.gerenciadorgastos.contas.model.Permissao;
 import java.util.UUID;
 
-import com.fabioluisaf.gerenciadorgastos.contas.model.Permissao;
-
-public record ContaResponse(UUID id, String nome, Permissao permissao) {
-}
+public record ContaResponse(UUID id, String nome, Permissao permissao) {}

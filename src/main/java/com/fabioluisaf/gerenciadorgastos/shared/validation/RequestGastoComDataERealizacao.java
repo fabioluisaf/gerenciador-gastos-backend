@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public interface RequestGastoComDataERealizacao {
 
-	LocalDate data();
+  LocalDate data();
 
-	Boolean realizado();
+  Boolean realizado();
 }

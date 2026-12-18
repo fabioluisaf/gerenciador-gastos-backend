@@ -1,8 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.recorrentes.service;
 
+import com.fabioluisaf.gerenciadorgastos.recorrentes.model.GastoRecorrente;
 import java.time.LocalDate;
 
-import com.fabioluisaf.gerenciadorgastos.recorrentes.model.GastoRecorrente;
-
-public record OcorrenciaPendente(GastoRecorrente recorrente, LocalDate data) {
-}
+public record OcorrenciaPendente(GastoRecorrente recorrente, LocalDate data) {}

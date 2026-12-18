@@ -7,5 +7,4 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @Configuration(proxyBeanMethods = false)
 @EnableScheduling
 @ConditionalOnProperty("api.agendamento.ativo")
-public class AgendamentoConfig {
-}
+public class AgendamentoConfig {}

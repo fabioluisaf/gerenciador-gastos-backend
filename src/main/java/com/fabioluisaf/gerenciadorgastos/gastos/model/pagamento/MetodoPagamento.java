@@ -8,7 +8,6 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Debito;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Doc;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Pix;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Ted;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
@@ -33,62 +32,64 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class MetodoPagamento extends EntidadeDaConta {
 
-	@Column(nullable = false, insertable = false, updatable = false)
-	@Enumerated(EnumType.STRING)
-	private TipoMetodoPagamento tipo;
+  @Column(nullable = false, insertable = false, updatable = false)
+  @Enumerated(EnumType.STRING)
+  private TipoMetodoPagamento tipo;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "instituicao_financeira_id", nullable = false)
-	@Setter
-	private InstituicaoFinanceira instituicaoFinanceira;
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "instituicao_financeira_id", nullable = false)
+  @Setter
+  private InstituicaoFinanceira instituicaoFinanceira;
 
-	@Column(nullable = false)
-	@Setter
-	private String nome;
+  @Column(nullable = false)
+  @Setter
+  private String nome;
 
-	public static MetodoPagamento criar(TipoMetodoPagamento tipo, Integer diaFechamento, Integer diaVencimento) {
-		if (tipo == null) {
-			throw new IllegalArgumentException("Tipo de método de pagamento é obrigatório");
-		}
+  public static MetodoPagamento criar(
+      TipoMetodoPagamento tipo, Integer diaFechamento, Integer diaVencimento) {
+    if (tipo == null) {
+      throw new IllegalArgumentException("Tipo de método de pagamento é obrigatório");
+    }
 
-		final MetodoPagamento metodo = switch (tipo) {
-			case CREDITO -> new Credito(diaFechamento, diaVencimento);
-			case DEBITO -> new Debito();
-			case PIX -> new Pix();
-			case BOLETO -> new Boleto();
-			case DOC -> new Doc();
-			case TED -> new Ted();
-		};
+    final MetodoPagamento metodo =
+        switch (tipo) {
+          case CREDITO -> new Credito(diaFechamento, diaVencimento);
+          case DEBITO -> new Debito();
+          case PIX -> new Pix();
+          case BOLETO -> new Boleto();
+          case DOC -> new Doc();
+          case TED -> new Ted();
+        };
 
-		if (tipo != TipoMetodoPagamento.CREDITO) {
-			metodo.atualizarDiaFechamento(diaFechamento);
-			metodo.atualizarDiaVencimento(diaVencimento);
-		}
+    if (tipo != TipoMetodoPagamento.CREDITO) {
+      metodo.atualizarDiaFechamento(diaFechamento);
+      metodo.atualizarDiaVencimento(diaVencimento);
+    }
 
-		return metodo;
-	}
+    return metodo;
+  }
 
-	protected MetodoPagamento(TipoMetodoPagamento tipo) {
-		this.tipo = tipo;
-	}
+  protected MetodoPagamento(TipoMetodoPagamento tipo) {
+    this.tipo = tipo;
+  }
 
-	public Integer getDiaFechamento() {
-		return null;
-	}
+  public Integer getDiaFechamento() {
+    return null;
+  }
 
-	public void atualizarDiaFechamento(Integer diaFechamento) {
-		if (diaFechamento != null) {
-			throw new PagamentoInvalidoException("DIA_FECHAMENTO_PERMITIDO_APENAS_PARA_CREDITO");
-		}
-	}
+  public void atualizarDiaFechamento(Integer diaFechamento) {
+    if (diaFechamento != null) {
+      throw new PagamentoInvalidoException("DIA_FECHAMENTO_PERMITIDO_APENAS_PARA_CREDITO");
+    }
+  }
 
-	public Integer getDiaVencimento() {
-		return null;
-	}
+  public Integer getDiaVencimento() {
+    return null;
+  }
 
-	public void atualizarDiaVencimento(Integer diaVencimento) {
-		if (diaVencimento != null) {
-			throw new PagamentoInvalidoException("DIA_VENCIMENTO_PERMITIDO_APENAS_PARA_CREDITO");
-		}
-	}
+  public void atualizarDiaVencimento(Integer diaVencimento) {
+    if (diaVencimento != null) {
+      throw new PagamentoInvalidoException("DIA_VENCIMENTO_PERMITIDO_APENAS_PARA_CREDITO");
+    }
+  }
 }

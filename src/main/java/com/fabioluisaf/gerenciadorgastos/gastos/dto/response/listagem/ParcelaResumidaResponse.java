@@ -4,9 +4,4 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record ParcelaResumidaResponse(
-	Integer numero,
-	Long quantidade,
-	UUID compraParceladaId,
-	BigDecimal valorTotalCompra
-) {
-}
+    Integer numero, Long quantidade, UUID compraParceladaId, BigDecimal valorTotalCompra) {}

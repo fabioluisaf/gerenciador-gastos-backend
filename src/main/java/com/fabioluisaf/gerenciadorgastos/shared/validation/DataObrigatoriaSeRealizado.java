@@ -1,13 +1,12 @@
 package com.fabioluisaf.gerenciadorgastos.shared.validation;
 
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
-import jakarta.validation.Constraint;
-import jakarta.validation.Payload;
 
 @Documented
 @Constraint(validatedBy = DataObrigatoriaSeRealizadoValidator.class)
@@ -15,9 +14,9 @@ import jakarta.validation.Payload;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface DataObrigatoriaSeRealizado {
 
-	String message() default "DATA_OBRIGATORIA_PARA_GASTO_REALIZADO";
+  String message() default "DATA_OBRIGATORIA_PARA_GASTO_REALIZADO";
 
-	Class<?>[] groups() default {};
+  Class<?>[] groups() default {};
 
-	Class<? extends Payload>[] payload() default {};
+  Class<? extends Payload>[] payload() default {};
 }

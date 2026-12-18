@@ -4,5 +4,5 @@ import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.totalizacao.TotalGa
 
 public interface TotaisGastosRepository {
 
-	TotalGastosResponse totalizar(FiltroGastos filtro);
+  TotalGastosResponse totalizar(FiltroGastos filtro);
 }

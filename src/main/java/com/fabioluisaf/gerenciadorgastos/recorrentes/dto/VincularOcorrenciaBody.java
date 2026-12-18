@@ -1,8 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.recorrentes.dto;
 
+import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
-import jakarta.validation.constraints.NotNull;
-
-public record VincularOcorrenciaBody(@NotNull UUID gastoId) {
-}
+public record VincularOcorrenciaBody(@NotNull UUID gastoId) {}

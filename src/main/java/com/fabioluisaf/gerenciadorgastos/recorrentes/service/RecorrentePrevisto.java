@@ -5,7 +5,7 @@ import java.time.YearMonth;
 
 public record RecorrentePrevisto(OcorrenciaPendente pendente, LocalDate dataReferencia) {
 
-	public YearMonth periodo() {
-		return YearMonth.from(dataReferencia);
-	}
+  public YearMonth periodo() {
+    return YearMonth.from(dataReferencia);
+  }
 }
