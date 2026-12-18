@@ -2,7 +2,7 @@ package com.fabioluisaf.gerenciadorgastos.gastos.exception;
 
 import org.springframework.http.HttpStatus;
 
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioException;
+import com.fabioluisaf.starter.erro.NegocioException;
 
 public class InstituicaoFinanceiraEmUsoException extends NegocioException {
 

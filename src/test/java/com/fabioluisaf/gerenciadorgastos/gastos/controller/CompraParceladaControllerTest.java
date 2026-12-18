@@ -34,18 +34,18 @@ import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarCompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.ValoresParcelasInvalidosException;
-import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
-import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
-import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.Fatura;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.Fatura;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.MetodoPagamento;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.CompraParceladaService;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.GlobalExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioExceptionHandler;
 import com.fabioluisaf.gerenciadorgastos.shared.model.IdsTeste;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -80,7 +80,7 @@ class CompraParceladaControllerTest {
 			parcela.alterarValor(new BigDecimal("50.00"));
 			compra.getParcelas().add(parcela);
 		}
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
 		mvc = MockMvcBuilders.standaloneSetup(new CompraParceladaController(service, presenter))

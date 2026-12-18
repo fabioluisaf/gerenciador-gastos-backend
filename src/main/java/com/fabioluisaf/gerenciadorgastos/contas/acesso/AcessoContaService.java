@@ -8,10 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import com.fabioluisaf.gerenciadorgastos.contas.exception.AcessoContaNegadoException;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeExterna;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeProperties;
 import com.fabioluisaf.gerenciadorgastos.contas.service.CompartilhamentoService;
 import com.fabioluisaf.gerenciadorgastos.contas.service.UsuarioService;
+import com.fabioluisaf.starter.identidade.IdentidadeExterna;
+import com.fabioluisaf.starter.identidade.IdentidadeProperties;
 
 import lombok.RequiredArgsConstructor;
 

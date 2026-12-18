@@ -29,8 +29,8 @@ import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.totalizacao.UsoMetodoPagamentoResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
-import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.MetodoPagamento;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.FaturaRepository;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.GastoRepository;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.InstituicaoFinanceiraRepository;
@@ -38,11 +38,11 @@ import com.fabioluisaf.gerenciadorgastos.gastos.repository.MetodoPagamentoReposi
 import com.fabioluisaf.gerenciadorgastos.gastos.service.InstituicaoFinanceiraService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.MetodoPagamentoService;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.repository.GastoRecorrenteRepository;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.GlobalExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioExceptionHandler;
 import com.fabioluisaf.gerenciadorgastos.shared.model.IdsTeste;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 class MetodoPagamentoControllerTest {
 
@@ -61,7 +61,7 @@ class MetodoPagamentoControllerTest {
 				repository, gastoRepository, mock(FaturaRepository.class), mock(GastoRecorrenteRepository.class),
 				new InstituicaoFinanceiraService(instituicaoRepository, repository)
 		);
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
 		mvc = MockMvcBuilders.standaloneSetup(new MetodoPagamentoController(service, presenter))

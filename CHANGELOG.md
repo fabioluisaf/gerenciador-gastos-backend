@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.2
+- Respostas, erros, identidade, relógio e `EntidadeBase` passam a vir do `fab-io-spring-boot-starter` 1.0.0 (GitHub Packages), compartilhado com o alongamentos. Sem mudança na API nem no banco: as propriedades continuam em `api.*`.
+- O log ao subir passa a ser `gerenciador-gastos versão X.Y.Z` (vem do `spring.application.name`).
+- O build precisa de login no GitHub Packages: `~/.m2/settings.xml` com o servidor `github` na máquina, o secret `PACKAGES_TOKEN` na Pipeline, e o `docker compose up --build` usa esse mesmo `settings.xml`.
+
 ## 2.9.1
 - Limpeza interna: sai do service dos recorrentes uma dependência que ficou sem uso na 2.9.0. Sem mudança na API nem no banco.
 

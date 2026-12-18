@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.fabioluisaf.gerenciadorgastos.contas.exception.AcessoContaNegadoException;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.ProvedorIdentidade;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.identidade.ProvedorIdentidade;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

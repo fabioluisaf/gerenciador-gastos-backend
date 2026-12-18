@@ -15,9 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.GastoRepository;
-import com.fabioluisaf.gerenciadorgastos.recorrentes.dto.PrevisaoMensalResponse;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.dto.PrevisaoMensalResponse.ItemPlanejado;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.dto.PrevisaoMensalResponse.ItemRecorrente;
+import com.fabioluisaf.gerenciadorgastos.recorrentes.dto.PrevisaoMensalResponse;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.exception.RecorrenteInvalidoException;
 
 import lombok.RequiredArgsConstructor;

@@ -12,8 +12,8 @@ import com.fabioluisaf.gerenciadorgastos.contas.dto.UsuarioAtualResponse;
 import com.fabioluisaf.gerenciadorgastos.contas.model.Permissao;
 import com.fabioluisaf.gerenciadorgastos.contas.service.CompartilhamentoService;
 import com.fabioluisaf.gerenciadorgastos.contas.service.UsuarioService;
-import com.fabioluisaf.gerenciadorgastos.shared.dto.ApiResponse;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import lombok.RequiredArgsConstructor;
 

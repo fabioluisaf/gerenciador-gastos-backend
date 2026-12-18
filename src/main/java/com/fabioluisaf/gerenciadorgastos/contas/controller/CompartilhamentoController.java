@@ -16,8 +16,8 @@ import com.fabioluisaf.gerenciadorgastos.contas.acesso.ContextoConta;
 import com.fabioluisaf.gerenciadorgastos.contas.dto.CompartilhamentoResponse;
 import com.fabioluisaf.gerenciadorgastos.contas.dto.CompartilharBody;
 import com.fabioluisaf.gerenciadorgastos.contas.service.CompartilhamentoService;
-import com.fabioluisaf.gerenciadorgastos.shared.dto.ApiResponse;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

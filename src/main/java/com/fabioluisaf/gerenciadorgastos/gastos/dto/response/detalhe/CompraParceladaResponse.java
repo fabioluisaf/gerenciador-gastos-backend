@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.comum.MetodoPagamentoResponse;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
 
 public record CompraParceladaResponse(
 	UUID id,

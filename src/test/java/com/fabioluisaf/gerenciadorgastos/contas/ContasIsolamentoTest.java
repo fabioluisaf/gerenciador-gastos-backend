@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
 import com.fabioluisaf.gerenciadorgastos.contas.acesso.ContaFilter;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.TailscaleProvedorIdentidade;
+import com.fabioluisaf.starter.identidade.TailscaleProvedorIdentidade;
 
 import tools.jackson.databind.ObjectMapper;
 

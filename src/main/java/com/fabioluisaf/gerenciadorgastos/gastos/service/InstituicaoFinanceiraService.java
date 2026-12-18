@@ -19,6 +19,7 @@ import com.fabioluisaf.gerenciadorgastos.gastos.exception.InstituicaoFinanceiraE
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicaoFinanceira;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.InstituicaoFinanceiraRepository;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.MetodoPagamentoRepository;
+import com.fabioluisaf.starter.imagem.TipoImagem;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -96,6 +97,9 @@ public class InstituicaoFinanceiraService {
 			throw new UncheckedIOException(excecao);
 		}
 
-		instituicao.atualizarIcone(conteudo, TipoImagem.detectar(conteudo));
+		final var tipo = TipoImagem.detectar(conteudo)
+				.orElseThrow(() -> new IconeInvalidoException("FORMATO_ICONE_INVALIDO"));
+
+		instituicao.atualizarIcone(conteudo, tipo.getMimeType());
 	}
 }

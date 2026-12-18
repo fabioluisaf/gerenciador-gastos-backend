@@ -24,7 +24,10 @@ services:
       retries: 10
 
   gastos-api:
-    build: .
+    build:
+      context: .
+      secrets:
+        - maven_settings
     image: gerenciador-gastos-api:${VERSAO_APP:-latest}
     environment:
       SPRING_PROFILES_ACTIVE: dev
@@ -53,3 +56,7 @@ services:
 
 volumes:
   db-data:
+
+secrets:
+  maven_settings:
+    file: ~/.m2/settings.xml

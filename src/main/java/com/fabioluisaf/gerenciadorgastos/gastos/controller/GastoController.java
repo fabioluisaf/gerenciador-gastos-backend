@@ -32,8 +32,8 @@ import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.totalizacao.TotalMe
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.totalizacao.UsoCategoriaResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoConsultaService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoService;
-import com.fabioluisaf.gerenciadorgastos.shared.dto.ApiResponse;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -4,6 +4,8 @@ import java.util.UUID;
 
 import org.springframework.test.util.ReflectionTestUtils;
 
+import com.fabioluisaf.starter.persistencia.EntidadeBase;
+
 public final class IdsTeste {
 
 	private IdsTeste() {

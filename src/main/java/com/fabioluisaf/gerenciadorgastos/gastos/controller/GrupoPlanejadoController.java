@@ -21,8 +21,8 @@ import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.SalvarGrupoP
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.detalhe.GrupoPlanejadoResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.listagem.GastoResumidoResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GrupoPlanejadoService;
-import com.fabioluisaf.gerenciadorgastos.shared.dto.ApiResponse;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

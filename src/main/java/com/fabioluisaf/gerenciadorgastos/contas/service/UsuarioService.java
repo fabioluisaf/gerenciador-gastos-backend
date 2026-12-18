@@ -10,10 +10,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeExterna;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeProperties;
+import com.fabioluisaf.gerenciadorgastos.contas.identidade.DadosLegadosProperties;
 import com.fabioluisaf.gerenciadorgastos.contas.model.Usuario;
 import com.fabioluisaf.gerenciadorgastos.contas.repository.UsuarioRepository;
+import com.fabioluisaf.starter.identidade.IdentidadeExterna;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 public class UsuarioService {
 
 	private final UsuarioRepository repository;
-	private final IdentidadeProperties properties;
+	private final DadosLegadosProperties dadosLegados;
 	private final TransactionTemplate transacao;
 	private final Clock relogio;
 
@@ -57,7 +57,7 @@ public class UsuarioService {
 	}
 
 	private Optional<Usuario> reivindicarDadosLegados(IdentidadeExterna identidade) {
-		if (!identidade.sujeito().equals(properties.donoDadosLegados())) {
+		if (!identidade.sujeito().equals(dadosLegados.donoDadosLegados())) {
 			return Optional.empty();
 		}
 

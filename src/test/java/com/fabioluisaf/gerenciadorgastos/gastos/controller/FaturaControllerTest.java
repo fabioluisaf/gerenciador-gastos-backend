@@ -33,10 +33,10 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.Fatura;
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.FaturaRepository;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.FaturaService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.MetodoPagamentoService;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.GlobalExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -53,7 +53,7 @@ class FaturaControllerTest {
 		metodoId = UUID.randomUUID();
 		metodoService = mock(MetodoPagamentoService.class);
 		final var service = new FaturaService(repository, metodoService);
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
 		mvc = MockMvcBuilders.standaloneSetup(new FaturaController(service, presenter))

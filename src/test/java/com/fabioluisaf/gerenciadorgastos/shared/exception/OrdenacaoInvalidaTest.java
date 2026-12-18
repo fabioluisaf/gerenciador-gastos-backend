@@ -11,7 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.TailscaleProvedorIdentidade;
+import com.fabioluisaf.starter.identidade.TailscaleProvedorIdentidade;
 
 @SpringBootTest(properties = {
 		"spring.datasource.url=jdbc:h2:mem:ordenacao_invalida;DB_CLOSE_DELAY=-1",

@@ -40,6 +40,28 @@ jobs:
           java-version: "25"
           cache: maven
 
+      - name: Acesso ao GitHub Packages
+        env:
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+        run: |
+          if [ -z "$PACKAGES_TOKEN" ]; then
+            echo "::error::Falta o secret PACKAGES_TOKEN (token classic com read:packages) para baixar o fab-io-spring-boot-starter."
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/maven-settings.xml" <<XML
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${GITHUB_REPOSITORY_OWNER}</username>
+                <password>${PACKAGES_TOKEN}</password>
+              </server>
+            </servers>
+          </settings>
+          XML
+          mkdir -p ~/.m2
+          cp "$RUNNER_TEMP/maven-settings.xml" ~/.m2/settings.xml
+
       - name: Testes
         run: |
           chmod +x mvnw
@@ -70,6 +92,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          secret-files: |
+            maven_settings=${{ runner.temp }}/maven-settings.xml
 
       - name: Resumo
         env:

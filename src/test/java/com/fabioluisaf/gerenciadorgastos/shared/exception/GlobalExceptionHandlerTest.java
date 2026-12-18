@@ -33,9 +33,11 @@ import com.fabioluisaf.gerenciadorgastos.gastos.exception.PagamentoInvalidoExcep
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.ParcelaOperacaoInvalidaException;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoConsultaService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoService;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoConverter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -49,7 +51,7 @@ class GlobalExceptionHandlerTest {
 	void configurar() {
 		service = mock(GastoService.class);
 		id = UUID.randomUUID();
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
 		final var conversionService = new DefaultFormattingConversionService();

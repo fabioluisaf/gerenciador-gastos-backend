@@ -59,13 +59,13 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.MetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoConsultaService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoService;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.GlobalExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioExceptionHandler;
 import com.fabioluisaf.gerenciadorgastos.shared.model.IdsTeste;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.DataConverter;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoConverter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 class GastoControllerTest {
 
@@ -94,7 +94,7 @@ class GastoControllerTest {
 		gasto.pagarCom(metodoPagamento, null);
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var conversionService = new DefaultFormattingConversionService();
 		conversionService.addConverter(new DataConverter());
 		conversionService.addConverter(new PeriodoConverter());

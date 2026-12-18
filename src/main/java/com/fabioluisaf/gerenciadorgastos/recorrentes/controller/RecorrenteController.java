@@ -31,8 +31,8 @@ import com.fabioluisaf.gerenciadorgastos.recorrentes.model.GastoRecorrente;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.service.OcorrenciaRecorrenteService;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.service.RecorrenteService;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.service.SugestaoRecorrenteService;
-import com.fabioluisaf.gerenciadorgastos.shared.dto.ApiResponse;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

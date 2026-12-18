@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import org.hibernate.annotations.TenantId;
 
-import com.fabioluisaf.gerenciadorgastos.shared.model.EntidadeBase;
+import com.fabioluisaf.starter.persistencia.EntidadeBase;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;

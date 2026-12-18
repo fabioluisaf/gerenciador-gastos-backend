@@ -17,12 +17,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
 import com.fabioluisaf.gerenciadorgastos.contas.exception.AcessoContaNegadoException;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeExterna;
-import com.fabioluisaf.gerenciadorgastos.contas.identidade.IdentidadeProperties;
 import com.fabioluisaf.gerenciadorgastos.contas.model.Permissao;
 import com.fabioluisaf.gerenciadorgastos.contas.model.Usuario;
 import com.fabioluisaf.gerenciadorgastos.contas.service.CompartilhamentoService;
 import com.fabioluisaf.gerenciadorgastos.contas.service.UsuarioService;
+import com.fabioluisaf.starter.identidade.IdentidadeExterna;
+import com.fabioluisaf.starter.identidade.IdentidadeProperties;
 
 class AcessoContaServiceTest {
 
@@ -48,7 +48,7 @@ class AcessoContaServiceTest {
 	}
 
 	private AcessoContaService criar(List<String> permitidos) {
-		return new AcessoContaService(new IdentidadeProperties(null, permitidos, null, null), usuarioService,
+		return new AcessoContaService(new IdentidadeProperties(null, permitidos, null), usuarioService,
 				compartilhamentoService);
 	}
 

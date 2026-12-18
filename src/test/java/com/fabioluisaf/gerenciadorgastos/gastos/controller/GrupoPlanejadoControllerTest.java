@@ -44,11 +44,11 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagame
 import com.fabioluisaf.gerenciadorgastos.gastos.repository.GrupoPlanejadoRepository;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoService;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GrupoPlanejadoService;
-import com.fabioluisaf.gerenciadorgastos.shared.config.ApiProperties;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.GlobalExceptionHandler;
-import com.fabioluisaf.gerenciadorgastos.shared.exception.NegocioExceptionHandler;
 import com.fabioluisaf.gerenciadorgastos.shared.model.IdsTeste;
-import com.fabioluisaf.gerenciadorgastos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.config.ApiProperties;
+import com.fabioluisaf.starter.erro.GlobalExceptionHandler;
+import com.fabioluisaf.starter.erro.NegocioExceptionHandler;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 class GrupoPlanejadoControllerTest {
 
@@ -72,7 +72,7 @@ class GrupoPlanejadoControllerTest {
 
 			return grupo;
 		});
-		final var presenter = new ApiResponsePresenter(new ApiProperties("v1"), Clock.systemUTC());
+		final var presenter = new ApiResponsePresenter(new ApiProperties("v1", null), Clock.systemUTC());
 		final var validator = new LocalValidatorFactoryBean();
 		validator.afterPropertiesSet();
 		mvc = MockMvcBuilders
