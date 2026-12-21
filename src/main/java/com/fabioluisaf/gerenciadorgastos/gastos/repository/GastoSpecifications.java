@@ -36,7 +36,7 @@ public final class GastoSpecifications {
       }
       if (filtro.faturaId() != null) {
         predicados.add(cb.equal(fatura.get("id"), filtro.faturaId()));
-      } else {
+      } else if (filtro.inicio() == null && filtro.fim() == null) {
         predicados.add(umaLinhaPorCompra(root, cb));
       }
 

@@ -392,7 +392,7 @@ class GastoRepositoryQueryTest {
   }
 
   @Test
-  void listaCadaCompraParceladaUmaVezExcetoNoFiltroPorFatura() throws Exception {
+  void listaCadaCompraParceladaUmaVezExcetoNoFiltroPorFaturaOuPeriodo() throws Exception {
     final var configuration =
         new Configuration()
             .addAnnotatedClass(Gasto.class)
@@ -466,6 +466,16 @@ class GastoRepositoryQueryTest {
               .filter(gasto -> gasto.getCompraParcelada() != null)
               .map(Gasto::getNumeroParcela)
               .collect(Collectors.toSet()));
+
+      final var vencimento = faturas.get(2).getDataVencimento();
+      final var noPeriodo =
+          listar(session, true, filtro(vencimento.withDayOfMonth(1), vencimento, null, null, null));
+      assertEquals(
+          List.of(3),
+          noPeriodo.stream()
+              .filter(gasto -> gasto.getCompraParcelada() != null)
+              .map(Gasto::getNumeroParcela)
+              .toList());
 
       assertEquals(
           List.of(new PeriodoComGastosResponse(2026, 11, 2)),
