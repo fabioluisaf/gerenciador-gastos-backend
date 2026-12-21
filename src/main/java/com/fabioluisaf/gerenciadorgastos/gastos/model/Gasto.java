@@ -16,6 +16,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -67,6 +68,9 @@ public class Gasto extends EntidadeDaConta {
   @Column(name = "grupo_planejamento")
   private String grupoPlanejamento;
 
+  @Column(name = "mes_planejado")
+  private LocalDate mesPlanejado;
+
   public Gasto(DadosGasto dados) {
     alterar(dados);
   }
@@ -109,6 +113,14 @@ public class Gasto extends EntidadeDaConta {
   public void pagarCom(MetodoPagamento metodo, Fatura fatura) {
     metodoPagamento = metodo;
     this.fatura = fatura;
+  }
+
+  public void planejarNoMes(YearMonth mes) {
+    mesPlanejado = mes == null ? null : mes.atDay(1);
+  }
+
+  public YearMonth getMesPlanejado() {
+    return mesPlanejado == null ? null : YearMonth.from(mesPlanejado);
   }
 
   public void alterarValor(BigDecimal valor) {

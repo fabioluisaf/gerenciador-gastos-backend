@@ -28,11 +28,12 @@ public record CriarGastoBody(
     @JsonDeserialize(using = PeriodoDeserializer.class) YearMonth faturaPeriodo,
     @Size(max = 255) String descricao,
     @NotNull Boolean realizado,
-    @Size(max = 255) String grupoPlanejamento)
+    @Size(max = 255) String grupoPlanejamento,
+    @JsonDeserialize(using = PeriodoDeserializer.class) YearMonth mesPlanejado)
     implements RequestGastoComDataERealizacao {
   @AssertTrue(message = "DATA_OU_FATURA_OBRIGATORIA")
   public boolean isDataOuFaturaInformada() {
-    return data != null || faturaPeriodo != null;
+    return data != null || faturaPeriodo != null || mesPlanejado != null;
   }
 
   public Gasto toEntity() {

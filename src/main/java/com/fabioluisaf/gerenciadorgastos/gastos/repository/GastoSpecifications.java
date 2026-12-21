@@ -42,7 +42,9 @@ public final class GastoSpecifications {
 
       if (!realizado && !Long.class.equals(query.getResultType())) {
         final Expression<LocalDate> referencia =
-            cb.coalesce(root.<LocalDate>get("data"), fatura.<LocalDate>get("dataVencimento"));
+            cb.coalesce(
+                cb.coalesce(root.<LocalDate>get("data"), fatura.<LocalDate>get("dataVencimento")),
+                root.<LocalDate>get("mesPlanejado"));
         query.orderBy(cb.asc(referencia, Nulls.LAST), cb.asc(root.get("id")));
       }
 
@@ -87,7 +89,7 @@ public final class GastoSpecifications {
         .when(
             cb.equal(root.get("tipoMetodoPagamento"), TipoMetodoPagamento.CREDITO),
             fatura.<LocalDate>get("dataVencimento"))
-        .otherwise(root.<LocalDate>get("data"));
+        .otherwise(cb.coalesce(root.<LocalDate>get("data"), root.<LocalDate>get("mesPlanejado")));
   }
 
   static Predicate umaLinhaPorCompra(From<?, Gasto> root, CriteriaBuilder cb) {

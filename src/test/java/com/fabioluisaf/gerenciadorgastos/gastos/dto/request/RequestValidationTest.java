@@ -49,6 +49,7 @@ class RequestValidationTest {
                 null,
                 descricao,
                 false,
+                null,
                 null),
             new AtualizarGastoBody(
                 LocalDate.of(2026, 1, 1),
@@ -59,6 +60,7 @@ class RequestValidationTest {
                 null,
                 descricao,
                 false,
+                null,
                 null),
             new CriarCompraParceladaBody(
                 LocalDate.of(2026, 1, 1),
@@ -98,13 +100,31 @@ class RequestValidationTest {
         validator
             .validate(
                 new CriarGastoBody(
-                    data, "Estorno", estorno, "Casa", metodoPagamentoId, null, null, true, null))
+                    data,
+                    "Estorno",
+                    estorno,
+                    "Casa",
+                    metodoPagamentoId,
+                    null,
+                    null,
+                    true,
+                    null,
+                    null))
             .isEmpty());
     assertTrue(
         validator
             .validate(
                 new AtualizarGastoBody(
-                    data, "Estorno", estorno, "Casa", metodoPagamentoId, null, null, true, null))
+                    data,
+                    "Estorno",
+                    estorno,
+                    "Casa",
+                    metodoPagamentoId,
+                    null,
+                    null,
+                    true,
+                    null,
+                    null))
             .isEmpty());
 
     final var compra =
@@ -143,6 +163,7 @@ class RequestValidationTest {
             null,
             descricaoLonga,
             false,
+            null,
             null),
         Set.of("nome", "valor", "descricao"));
     assertViolacoes(
@@ -155,6 +176,7 @@ class RequestValidationTest {
             null,
             descricaoLonga,
             false,
+            null,
             null),
         Set.of("nome", "valor", "descricao"));
     assertViolacoes(
@@ -253,6 +275,7 @@ class RequestValidationTest {
                 null,
                 null,
                 false,
+                null,
                 null),
             new AtualizarGastoBody(
                 null,
@@ -263,6 +286,7 @@ class RequestValidationTest {
                 null,
                 null,
                 false,
+                null,
                 null))) {
       assertEquals(
           Set.of("DATA_OU_FATURA_OBRIGATORIA"),
@@ -283,6 +307,7 @@ class RequestValidationTest {
                     periodo,
                     null,
                     false,
+                    null,
                     null))
             .isEmpty());
     assertTrue(
@@ -297,6 +322,7 @@ class RequestValidationTest {
                     periodo,
                     null,
                     false,
+                    null,
                     null))
             .isEmpty());
   }

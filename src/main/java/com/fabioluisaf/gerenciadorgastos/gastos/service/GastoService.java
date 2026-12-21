@@ -31,7 +31,11 @@ public class GastoService {
     final var entidade = request.toEntity();
 
     aplicarMetodoPagamentoEFatura(
-        entidade, request.metodoPagamentoId(), request.data(), request.faturaPeriodo());
+        entidade,
+        request.metodoPagamentoId(),
+        request.data(),
+        request.faturaPeriodo(),
+        request.mesPlanejado());
 
     return gastoRepository.save(entidade);
   }
@@ -47,7 +51,11 @@ public class GastoService {
     validarGastoAvulso(entidade);
 
     aplicarMetodoPagamentoEFatura(
-        entidade, request.metodoPagamentoId(), request.data(), request.faturaPeriodo());
+        entidade,
+        request.metodoPagamentoId(),
+        request.data(),
+        request.faturaPeriodo(),
+        request.mesPlanejado());
     entidade.alterar(
         new DadosGasto(
             request.data(),
@@ -75,7 +83,11 @@ public class GastoService {
   }
 
   private void aplicarMetodoPagamentoEFatura(
-      Gasto gasto, UUID metodoPagamentoId, LocalDate data, YearMonth faturaPeriodo) {
+      Gasto gasto,
+      UUID metodoPagamentoId,
+      LocalDate data,
+      YearMonth faturaPeriodo,
+      YearMonth mesPlanejado) {
 
     final var metodo = metodoPagamentoService.buscarEntidadePorId(metodoPagamentoId);
 
@@ -84,6 +96,12 @@ public class GastoService {
     if (!ehCredito && faturaPeriodo != null) {
       throw new PagamentoInvalidoException("FATURA_PERMITIDA_APENAS_PARA_CREDITO");
     }
+
+    if (ehCredito && mesPlanejado != null) {
+      throw new PagamentoInvalidoException("MES_PLANEJADO_APENAS_FORA_DO_CREDITO");
+    }
+
+    gasto.planejarNoMes(data == null ? mesPlanejado : null);
 
     if (!ehCredito) {
       gasto.pagarCom(metodo, null);

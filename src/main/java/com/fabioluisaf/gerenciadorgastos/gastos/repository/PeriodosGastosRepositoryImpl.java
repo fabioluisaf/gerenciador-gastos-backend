@@ -36,7 +36,11 @@ public class PeriodosGastosRepositoryImpl implements PeriodosGastosRepository {
     final var data = root.<LocalDate>get("data");
     final var fatura = root.<Gasto, Fatura>join("fatura", JoinType.LEFT);
     final Expression<LocalDate> referencia =
-        realizado ? data : cb.coalesce(data, fatura.<LocalDate>get("dataVencimento"));
+        realizado
+            ? data
+            : cb.coalesce(
+                cb.coalesce(data, fatura.<LocalDate>get("dataVencimento")),
+                root.<LocalDate>get("mesPlanejado"));
     final var ano = cb.extract(LocalDateField.YEAR, referencia);
     final var mes = cb.extract(LocalDateField.MONTH, referencia);
 

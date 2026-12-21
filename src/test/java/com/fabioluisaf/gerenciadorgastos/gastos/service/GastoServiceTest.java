@@ -65,16 +65,16 @@ class GastoServiceTest {
 
     final var explicito =
         new CriarGastoBody(
-            null, "Compra", BigDecimal.TEN, "Casa", metodoId, periodo, null, false, null);
+            null, "Compra", BigDecimal.TEN, "Casa", metodoId, periodo, null, false, null, null);
     assertSame(fatura, service.criar(explicito).getFatura());
     final var sugerido =
         new CriarGastoBody(
-            data, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, true, null);
+            data, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, true, null, null);
     assertSame(fatura, service.criar(sugerido).getFatura());
 
     final var semPeriodo =
         new CriarGastoBody(
-            null, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, false, null);
+            null, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, false, null, null);
     assertEquals(
         "FATURA_OBRIGATORIA_SEM_DATA_DA_COMPRA",
         assertThrows(PagamentoInvalidoException.class, () -> service.criar(semPeriodo))
@@ -83,6 +83,53 @@ class GastoServiceTest {
     assertEquals(
         "FATURA_PERMITIDA_APENAS_PARA_CREDITO",
         assertThrows(PagamentoInvalidoException.class, () -> service.criar(explicito))
+            .getMessage());
+  }
+
+  @Test
+  void guardaOMesDoPlanejadoSemDataSoForaDoCredito() {
+    final var mes = YearMonth.of(2027, 1);
+    when(metodoPagamentoService.buscarEntidadePorId(metodoPagamento.getId()))
+        .thenReturn(metodoPagamento);
+    when(repository.save(any(Gasto.class))).thenAnswer(invocacao -> invocacao.getArgument(0));
+
+    final var semData =
+        new CriarGastoBody(
+            null,
+            "Presente",
+            BigDecimal.TEN,
+            "Casa",
+            metodoPagamento.getId(),
+            null,
+            null,
+            false,
+            null,
+            mes);
+    assertEquals(mes, service.criar(semData).getMesPlanejado());
+
+    final var comData =
+        new CriarGastoBody(
+            LocalDate.of(2027, 1, 5),
+            "Presente",
+            BigDecimal.TEN,
+            "Casa",
+            metodoPagamento.getId(),
+            null,
+            null,
+            false,
+            null,
+            mes);
+    assertNull(service.criar(comData).getMesPlanejado());
+
+    final var credito = MetodoPagamento.criar(TipoMetodoPagamento.CREDITO, 10, 17);
+    final var creditoId = UUID.randomUUID();
+    when(metodoPagamentoService.buscarEntidadePorId(creditoId)).thenReturn(credito);
+    final var noCredito =
+        new CriarGastoBody(
+            null, "Presente", BigDecimal.TEN, "Casa", creditoId, null, null, false, null, mes);
+    assertEquals(
+        "MES_PLANEJADO_APENAS_FORA_DO_CREDITO",
+        assertThrows(PagamentoInvalidoException.class, () -> service.criar(noCredito))
             .getMessage());
   }
 
@@ -98,6 +145,7 @@ class GastoServiceTest {
             null,
             "compra",
             false,
+            null,
             null);
     when(metodoPagamentoService.buscarEntidadePorId(metodoPagamento.getId()))
         .thenReturn(metodoPagamento);
@@ -131,6 +179,7 @@ class GastoServiceTest {
             null,
             "atualizado",
             true,
+            null,
             null);
     when(metodoPagamentoService.buscarEntidadePorId(metodoPagamento.getId()))
         .thenReturn(metodoPagamento);

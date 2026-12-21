@@ -611,6 +611,32 @@ class GastoControllerTest {
   }
 
   @Test
+  void criaGastoPlanejadoSemDataNoMesEscolhido() throws Exception {
+    when(service.criar(any()))
+        .thenAnswer(invocation -> {
+          final var request = invocation.getArgument(0, CriarGastoBody.class);
+          final var entidade = request.toEntity();
+          IdsTeste.definir(entidade, id);
+          entidade.pagarCom(metodoPagamento, null);
+          entidade.planejarNoMes(request.mesPlanejado());
+          return entidade;
+        });
+
+    mvc.perform(
+            post("/gastos")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"data":null,"nome":"Presente","valor":80,"categoria":"Casa",
+                    "metodoPagamentoId":"%s","mesPlanejado":"2027-01","realizado":false}
+                    """
+                        .formatted(metodoPagamentoId)))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.dados.data").value(nullValue()))
+        .andExpect(jsonPath("$.dados.mesPlanejado").value("2027-01"));
+  }
+
+  @Test
   void exigeDataParaCriarGastoRealizado() throws Exception {
     mvc.perform(
             post("/gastos")

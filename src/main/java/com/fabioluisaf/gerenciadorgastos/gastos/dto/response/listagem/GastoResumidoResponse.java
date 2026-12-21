@@ -2,9 +2,11 @@ package com.fabioluisaf.gerenciadorgastos.gastos.dto.response.listagem;
 
 import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.DataSerializer;
+import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoSerializer;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.UUID;
 import tools.jackson.databind.annotation.JsonSerialize;
 
@@ -21,7 +23,9 @@ public record GastoResumidoResponse(
     String grupoPlanejamento,
     @JsonInclude(JsonInclude.Include.NON_NULL) ParcelaResumidaResponse parcela,
     @JsonInclude(JsonInclude.Include.NON_NULL) @JsonSerialize(using = DataSerializer.class)
-        LocalDate dataVencimentoFatura) {
+        LocalDate dataVencimentoFatura,
+    @JsonInclude(JsonInclude.Include.NON_NULL) @JsonSerialize(using = PeriodoSerializer.class)
+        YearMonth mesPlanejado) {
 
   public static GastoResumidoResponse from(Gasto entidade) {
     final var compra = entidade.getCompraParcelada();
@@ -46,6 +50,7 @@ public record GastoResumidoResponse(
         entidade.isLancadoAutomaticamente(),
         entidade.getGrupoPlanejamento(),
         parcela,
-        entidade.getFatura() == null ? null : entidade.getFatura().getDataVencimento());
+        entidade.getFatura() == null ? null : entidade.getFatura().getDataVencimento(),
+        entidade.getMesPlanejado());
   }
 }

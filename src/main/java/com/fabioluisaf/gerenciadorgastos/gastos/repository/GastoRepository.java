@@ -28,7 +28,7 @@ public interface GastoRepository
       ((g.tipoMetodoPagamento = com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento.CREDITO
         and f.dataVencimento between :inicio and :fim)
        or (g.tipoMetodoPagamento <> com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento.CREDITO
-        and g.data between :inicio and :fim))
+        and coalesce(g.data, g.mesPlanejado) between :inicio and :fim))
       """;
 
   @Override

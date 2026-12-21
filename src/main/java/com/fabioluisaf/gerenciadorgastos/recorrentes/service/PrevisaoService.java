@@ -112,7 +112,7 @@ public class PrevisaoService {
   private static LocalDate dataReferencia(Gasto gasto) {
     return gasto.getTipoMetodoPagamento() == TipoMetodoPagamento.CREDITO
         ? gasto.getFatura().getDataVencimento()
-        : gasto.getData();
+        : gasto.getData() != null ? gasto.getData() : gasto.getMesPlanejado().atDay(1);
   }
 
   private static ItemRecorrente item(RecorrentePrevisto previsto) {

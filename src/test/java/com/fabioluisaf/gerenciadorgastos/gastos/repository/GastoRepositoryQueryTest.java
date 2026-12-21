@@ -25,6 +25,7 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Pix;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Ted;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -496,6 +497,62 @@ class GastoRepositoryQueryTest {
                       UsoMetodoPagamentoResponse::metodoPagamentoId,
                       UsoMetodoPagamentoResponse::quantidadeGastos));
       assertEquals(Map.of(credito.getId(), 2L, pix.getId(), 1L), uso);
+      session.getTransaction().rollback();
+    }
+  }
+
+  @Test
+  void listaOPlanejadoSemDataNoMesEscolhido() throws Exception {
+    final var configuration =
+        new Configuration()
+            .addAnnotatedClass(Gasto.class)
+            .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(Fatura.class)
+            .addAnnotatedClass(MetodoPagamento.class)
+            .addAnnotatedClass(InstituicaoFinanceira.class)
+            .addAnnotatedClass(Credito.class)
+            .addAnnotatedClass(Debito.class)
+            .addAnnotatedClass(Pix.class)
+            .addAnnotatedClass(Boleto.class)
+            .addAnnotatedClass(Doc.class)
+            .addAnnotatedClass(Ted.class)
+            .setProperty("hibernate.connection.driver_class", "org.h2.Driver")
+            .setProperty(
+                "hibernate.connection.url", "jdbc:h2:mem:gastos_mes_planejado;DB_CLOSE_DELAY=-1")
+            .setProperty("hibernate.hbm2ddl.auto", "create-drop")
+            .setCurrentTenantIdentifierResolver(new ContaFixaTenantResolver());
+    try (final var factory = configuration.buildSessionFactory();
+        final var session = factory.openSession()) {
+      session.beginTransaction();
+      final var caixa = new InstituicaoFinanceira("Caixa");
+      session.persist(caixa);
+      final var pix = new Pix();
+      pix.setNome("Pix");
+      pix.setInstituicaoFinanceira(caixa);
+      session.persist(pix);
+      final var noMes = criarGasto(pix, null, null, false);
+      noMes.planejarNoMes(YearMonth.of(2026, 11));
+      final var noMesSeguinte = criarGasto(pix, null, null, false);
+      noMesSeguinte.planejarNoMes(YearMonth.of(2026, 12));
+      final var comData = criarGasto(pix, null, LocalDate.of(2026, 11, 20), false);
+      session.persist(noMes);
+      session.persist(noMesSeguinte);
+      session.persist(comData);
+      session.flush();
+      session.clear();
+
+      final var novembro =
+          filtro(LocalDate.of(2026, 11, 1), LocalDate.of(2026, 11, 30), null, null, null);
+      assertEquals(
+          List.of(noMes.getId(), comData.getId()),
+          listar(session, false, novembro).stream().map(Gasto::getId).toList());
+      assertEquals(
+          YearMonth.of(2026, 11), session.find(Gasto.class, noMes.getId()).getMesPlanejado());
+      assertEquals(
+          List.of(
+              new PeriodoComGastosResponse(2026, 11, 2), new PeriodoComGastosResponse(2026, 12, 1)),
+          new PeriodosGastosRepositoryImpl(session)
+              .listarPeriodosPlanejados(FiltroGastos.porMetodosECategorias(null, null)));
       session.getTransaction().rollback();
     }
   }

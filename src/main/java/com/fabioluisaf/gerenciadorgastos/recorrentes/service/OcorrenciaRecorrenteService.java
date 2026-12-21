@@ -85,7 +85,8 @@ public class OcorrenciaRecorrenteService {
             null,
             recorrente.getDescricao(),
             true,
-            recorrente.getGrupoPlanejamento()));
+            recorrente.getGrupoPlanejamento(),
+            null));
   }
 
   private OcorrenciaRecorrente bloquearPendente(UUID recorrenteId, LocalDate data) {

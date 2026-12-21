@@ -33,6 +33,7 @@ public record AplicarGrupoPlanejadoBody(
         faturaPeriodo,
         item.descricao(),
         false,
+        null,
         null);
   }
 }
