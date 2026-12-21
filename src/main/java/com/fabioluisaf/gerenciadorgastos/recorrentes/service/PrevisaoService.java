@@ -25,17 +25,20 @@ import org.springframework.transaction.annotation.Transactional;
 public class PrevisaoService {
 
   private static final int MESES_MAXIMOS = 24;
+  private static final int MESES_MAXIMOS_DESDE_O_INICIO = 240;
 
   private final GastoRepository gastoRepository;
   private final RecorrentesPrevistos recorrentesPrevistos;
   private final Clock relogio;
 
-  public List<PrevisaoMensalResponse> prever(int meses) {
-    if (meses < 1 || meses > MESES_MAXIMOS) {
+  public List<PrevisaoMensalResponse> prever(YearMonth inicio, int meses) {
+    final var maximo = inicio == null ? MESES_MAXIMOS : MESES_MAXIMOS_DESDE_O_INICIO;
+
+    if (meses < 1 || meses > maximo) {
       throw new RecorrenteInvalidoException("INTERVALO_INVALIDO");
     }
 
-    final var primeiro = YearMonth.now(relogio);
+    final var primeiro = inicio == null ? YearMonth.now(relogio) : inicio;
     final var ultimo = primeiro.plusMonths(meses - 1L);
     final var gastos = gastoRepository.listarNoIntervalo(primeiro.atDay(1), ultimo.atEndOfMonth());
     final var recorrentes =

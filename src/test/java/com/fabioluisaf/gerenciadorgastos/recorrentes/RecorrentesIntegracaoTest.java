@@ -362,6 +362,16 @@ class RecorrentesIntegracaoTest {
         .andExpect(jsonPath("$.dados[2].recorrente").value(1340.0))
         .andExpect(jsonPath("$.dados[2].estimado").value(true));
     mvc.perform(como(get("/previsao")).param("meses", "0")).andExpect(status().isBadRequest());
+    mvc.perform(como(get("/previsao")).param("inicio", "2026-10").param("meses", "2"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.dados[*].periodo", contains("2026-10", "2026-11")))
+        .andExpect(jsonPath("$.dados[0].total").value(0))
+        .andExpect(jsonPath("$.dados[1].realizado").value(100.0));
+    mvc.perform(como(get("/previsao")).param("meses", "25")).andExpect(status().isBadRequest());
+    mvc.perform(como(get("/previsao")).param("inicio", "2010-01").param("meses", "240"))
+        .andExpect(status().isOk());
+    mvc.perform(como(get("/previsao")).param("inicio", "2010-01").param("meses", "241"))
+        .andExpect(status().isBadRequest());
 
     mvc.perform(como(get("/previsao/2026-11")))
         .andExpect(status().isOk())

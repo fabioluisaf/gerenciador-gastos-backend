@@ -24,8 +24,9 @@ public class PrevisaoController {
 
   @GetMapping
   public ApiResponse<List<PrevisaoMensalResponse>> prever(
+      @RequestParam(required = false) YearMonth inicio,
       @RequestParam(defaultValue = "12") int meses) {
-    return presenter.apresentar(service.prever(meses));
+    return presenter.apresentar(service.prever(inicio, meses));
   }
 
   @GetMapping("/{periodo}")
