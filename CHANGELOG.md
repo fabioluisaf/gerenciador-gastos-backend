@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.10.0
+## 2.12.0
 - Os gastos das listagens, da criação e da edição trazem `recorrente`: verdadeiro quando o gasto foi lançado por um recorrente ou vinculado a uma data dele. Vale também para os que já existem. Excluir o recorrente desfaz o vínculo, e o gasto volta a ser comum. Sem mudança no banco.
 
 ## 2.9.3
