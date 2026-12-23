@@ -3,6 +3,15 @@
 ## 2.12.0
 - Os gastos das listagens, da criação e da edição trazem `recorrente`: verdadeiro quando o gasto foi lançado por um recorrente ou vinculado a uma data dele. Vale também para os que já existem. Excluir o recorrente desfaz o vínculo, e o gasto volta a ser comum. Sem mudança no banco.
 
+## 2.11.0
+- `GET /previsao` aceita `inicio` (mês, como `2026-01`): a previsão começa nesse mês, com até 240 meses. Sem ele, continua do mês atual, com até 24. Sem mudança no banco.
+
+## 2.10.0
+- **Antes de publicar:** fazer backup do banco. A migração V19 cria a coluna `mes_planejado` em `gastos` e troca a regra que exigia data ou fatura.
+- Gasto planejado sem data em Pix, débito ou boleto guarda o mês escolhido (`mesPlanejado`) e entra na listagem, nos totais, nos períodos e na previsão desse mês. No crédito, o mês continua vindo da fatura.
+- Correção: a listagem por período traz cada parcela que cai nele. Antes só aparecia a primeira de cada compra, e a lista não batia com os totais.
+- Limpeza interna: código Java formatado com google-java-format, pelo Spotless. O Deploy aponta para o repositório `fab-io-deploy`.
+
 ## 2.9.3
 - Spring Boot atualizado de 4.1.3 para 4.2.1, springdoc de 3.2.0 para 3.3.0 e `fab-io-spring-boot-starter` para 1.1.0. Sem mudança na API nem no banco.
 - `server.forward-headers-strategy` vira `server.request.header.forwarded.strategy`, com `use-prefix: true`: a 4.2 passou a ignorar o `X-Forwarded-Prefix` por padrão, e sem isso o `Location` das respostas 201 perderia o `/api` do nginx. Um teste cobre esse caso.
