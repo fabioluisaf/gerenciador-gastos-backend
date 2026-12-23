@@ -221,6 +221,23 @@ class RecorrentesIntegracaoTest {
   }
 
   @Test
+  void marcaComoRecorrenteOGastoLancadoOuVinculado() throws Exception {
+    final var id = criar("Internet", "99.90", false, "MENSAL", "30/11/2026", pix);
+    criarGasto("Mercado", "30/11/2026", true);
+    gastos().andExpect(jsonPath("$.dados[*].recorrente", contains(false)));
+
+    lancar(id, "2026-11-30", "99.90", "29/11/2026")
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.dados.recorrente").value(true));
+    vincular(id, "2026-12-30", criarGasto("Internet", "28/11/2026", true))
+        .andExpect(status().isNoContent());
+    gastos().andExpect(jsonPath("$.dados[*].recorrente", contains(false, true, true)));
+
+    mvc.perform(como(delete("/recorrentes/" + id))).andExpect(status().isNoContent());
+    gastos().andExpect(jsonPath("$.dados[*].recorrente", contains(false, false, false)));
+  }
+
+  @Test
   void soPulaADataQuandoPedidoEOPuloPodeSerDesfeito() throws Exception {
     final var id = criar("Internet", "99.90", false, "MENSAL", "30/11/2026", pix);
     mvc.perform(como(put("/recorrentes/" + id + "/ocorrencias/2026-11-30/pulo")))

@@ -23,6 +23,8 @@ import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Debito;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Doc;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Pix;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Ted;
+import com.fabioluisaf.gerenciadorgastos.recorrentes.model.GastoRecorrente;
+import com.fabioluisaf.gerenciadorgastos.recorrentes.model.OcorrenciaRecorrente;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -50,6 +52,8 @@ class GastoRepositoryQueryTest {
         new Configuration()
             .addAnnotatedClass(Gasto.class)
             .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(GastoRecorrente.class)
+            .addAnnotatedClass(OcorrenciaRecorrente.class)
             .addAnnotatedClass(Fatura.class)
             .addAnnotatedClass(MetodoPagamento.class)
             .addAnnotatedClass(InstituicaoFinanceira.class)
@@ -398,6 +402,8 @@ class GastoRepositoryQueryTest {
         new Configuration()
             .addAnnotatedClass(Gasto.class)
             .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(GastoRecorrente.class)
+            .addAnnotatedClass(OcorrenciaRecorrente.class)
             .addAnnotatedClass(Fatura.class)
             .addAnnotatedClass(MetodoPagamento.class)
             .addAnnotatedClass(InstituicaoFinanceira.class)
@@ -507,6 +513,8 @@ class GastoRepositoryQueryTest {
         new Configuration()
             .addAnnotatedClass(Gasto.class)
             .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(GastoRecorrente.class)
+            .addAnnotatedClass(OcorrenciaRecorrente.class)
             .addAnnotatedClass(Fatura.class)
             .addAnnotatedClass(MetodoPagamento.class)
             .addAnnotatedClass(InstituicaoFinanceira.class)
@@ -563,6 +571,8 @@ class GastoRepositoryQueryTest {
         new Configuration()
             .addAnnotatedClass(Gasto.class)
             .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(GastoRecorrente.class)
+            .addAnnotatedClass(OcorrenciaRecorrente.class)
             .addAnnotatedClass(Fatura.class)
             .addAnnotatedClass(MetodoPagamento.class)
             .addAnnotatedClass(InstituicaoFinanceira.class)
@@ -707,6 +717,8 @@ class GastoRepositoryQueryTest {
         new Configuration()
             .addAnnotatedClass(Gasto.class)
             .addAnnotatedClass(CompraParcelada.class)
+            .addAnnotatedClass(GastoRecorrente.class)
+            .addAnnotatedClass(OcorrenciaRecorrente.class)
             .addAnnotatedClass(Fatura.class)
             .addAnnotatedClass(MetodoPagamento.class)
             .addAnnotatedClass(InstituicaoFinanceira.class)

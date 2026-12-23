@@ -20,6 +20,7 @@ public record GastoResumidoResponse(
     String descricao,
     boolean realizado,
     boolean lancadoAutomaticamente,
+    boolean recorrente,
     String grupoPlanejamento,
     @JsonInclude(JsonInclude.Include.NON_NULL) ParcelaResumidaResponse parcela,
     @JsonInclude(JsonInclude.Include.NON_NULL) @JsonSerialize(using = DataSerializer.class)
@@ -48,6 +49,7 @@ public record GastoResumidoResponse(
         entidade.getDescricao(),
         entidade.isRealizado(),
         entidade.isLancadoAutomaticamente(),
+        entidade.isRecorrente(),
         entidade.getGrupoPlanejamento(),
         parcela,
         entidade.getFatura() == null ? null : entidade.getFatura().getDataVencimento(),

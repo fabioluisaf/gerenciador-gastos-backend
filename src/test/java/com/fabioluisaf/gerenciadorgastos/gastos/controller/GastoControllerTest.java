@@ -496,7 +496,7 @@ class GastoControllerTest {
         .andExpect(header().string("Location", "http://localhost/gastos/" + id))
         .andExpect(jsonPath("$.versao").value("v1"))
         .andExpect(jsonPath("$.paginacao").doesNotHaveJsonPath())
-        .andExpect(jsonPath("$.dados").value(aMapWithSize(10)))
+        .andExpect(jsonPath("$.dados").value(aMapWithSize(11)))
         .andExpect(jsonPath("$.dados.descricao").value("compra"))
         .andExpect(jsonPath("$.dados.realizado").value(false))
         .andExpect(jsonPath("$.dados.id").value(id.toString()))
@@ -597,7 +597,7 @@ class GastoControllerTest {
                     """
                         .formatted(metodoPagamentoId)))
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.dados").value(aMapWithSize(10)))
+        .andExpect(jsonPath("$.dados").value(aMapWithSize(11)))
         .andExpect(jsonPath("$.dados.descricao").value(nullValue()))
         .andExpect(jsonPath("$.dados.realizado").value(false))
         .andExpect(jsonPath("$.dados.id").value(id.toString()))
@@ -686,7 +686,7 @@ class GastoControllerTest {
                     """
                         .formatted(metodoPagamentoId)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.dados").value(aMapWithSize(10)))
+        .andExpect(jsonPath("$.dados").value(aMapWithSize(11)))
         .andExpect(jsonPath("$.dados.descricao").value("atualizado"))
         .andExpect(jsonPath("$.dados.realizado").value(true))
         .andExpect(jsonPath("$.dados.id").value(id.toString()))
@@ -707,7 +707,7 @@ class GastoControllerTest {
                     """
                         .formatted(metodoPagamentoId)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.dados").value(aMapWithSize(10)))
+        .andExpect(jsonPath("$.dados").value(aMapWithSize(11)))
         .andExpect(jsonPath("$.dados.realizado").value(false))
         .andExpect(jsonPath("$.dados.id").value(id.toString()))
         .andExpect(jsonPath("$.dados.data").value(nullValue()))
