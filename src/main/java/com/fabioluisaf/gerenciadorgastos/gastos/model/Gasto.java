@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Formula;
 
 @Entity
 @Table(name = "gastos")
@@ -70,6 +71,9 @@ public class Gasto extends EntidadeDaConta {
 
   @Column(name = "mes_planejado")
   private LocalDate mesPlanejado;
+
+  @Formula("exists (select o.id from ocorrencias_recorrentes o where o.gasto_id = id)")
+  private boolean recorrente;
 
   public Gasto(DadosGasto dados) {
     alterar(dados);
@@ -125,6 +129,10 @@ public class Gasto extends EntidadeDaConta {
 
   public void alterarValor(BigDecimal valor) {
     this.valor = valor;
+  }
+
+  public void marcarRecorrente() {
+    recorrente = true;
   }
 
   public void marcarRealizado(boolean realizado) {

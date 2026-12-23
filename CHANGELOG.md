@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.10.0
+- Os gastos das listagens, da criação e da edição trazem `recorrente`: verdadeiro quando o gasto foi lançado por um recorrente ou vinculado a uma data dele. Vale também para os que já existem. Excluir o recorrente desfaz o vínculo, e o gasto volta a ser comum. Sem mudança no banco.
+
 ## 2.9.3
 - Spring Boot atualizado de 4.1.3 para 4.2.1, springdoc de 3.2.0 para 3.3.0 e `fab-io-spring-boot-starter` para 1.1.0. Sem mudança na API nem no banco.
 - `server.forward-headers-strategy` vira `server.request.header.forwarded.strategy`, com `use-prefix: true`: a 4.2 passou a ignorar o `X-Forwarded-Prefix` por padrão, e sem isso o `Location` das respostas 201 perderia o `/api` do nginx. Um teste cobre esse caso.

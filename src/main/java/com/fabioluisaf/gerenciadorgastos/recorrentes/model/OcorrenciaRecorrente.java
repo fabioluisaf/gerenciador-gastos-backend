@@ -48,6 +48,7 @@ public class OcorrenciaRecorrente extends EntidadeDaConta {
 
   public void lancar(Gasto gasto) {
     this.gasto = gasto;
+    gasto.marcarRecorrente();
   }
 
   public void pular() {
