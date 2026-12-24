@@ -298,6 +298,37 @@ class RecorrentesIntegracaoTest {
   }
 
   @Test
+  void parcelarOGastoLancadoMantemOVinculoComORecorrente() throws Exception {
+    final var id = criar("Curso", "300", false, "MENSAL", "30/11/2026", credito);
+    final var gasto =
+        id(lancar(id, "2026-11-30", "300", "30/11/2026").andExpect(status().isCreated()));
+    final var corpo =
+        """
+        {"data":"30/11/2026","nome":"Curso","valorTotal":300,"quantidadeParcelas":3,
+         "categoria":"Casa","metodoPagamentoId":"%s","realizado":true,"gastoId":"%s"}
+        """
+            .formatted(credito, gasto);
+
+    mvc.perform(
+            como(post("/compras-parceladas"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(corpo))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.dados.parcelas", hasSize(3)));
+
+    gastos()
+        .andExpect(jsonPath("$.dados[*].id", contains(gasto)))
+        .andExpect(jsonPath("$.dados[*].recorrente", contains(true)));
+    recorrente(id).andExpect(jsonPath("$.dados.pendentes").value(0));
+    mvc.perform(
+            como(post("/compras-parceladas"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(corpo))
+        .andExpect(status().is4xxClientError());
+    gastos().andExpect(jsonPath("$.dados", hasSize(1)));
+  }
+
+  @Test
   void vinculaUmGastoExistenteSemDuplicar() throws Exception {
     final var id = criar("Academia", "120", false, "MENSAL", "05/12/2026", pix);
     final var gasto = criarGasto("Academia", "01/12/2026", true);

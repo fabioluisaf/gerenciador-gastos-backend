@@ -23,6 +23,7 @@ public class CompraParceladaService {
   private final MetodoPagamentoService metodoPagamentoService;
   private final ParcelamentoComponent parcelamentoComponent;
   private final FaturaService faturaService;
+  private final GastoService gastoService;
 
   @Transactional
   public CompraParcelada criar(@NotNull @Valid CriarCompraParceladaBody request) {
@@ -37,6 +38,13 @@ public class CompraParceladaService {
         faturaService.resolverPeriodo(metodo, request.data(), request.faturaPeriodo());
     final var faturas =
         parcelamentoComponent.obterFaturas(metodo, periodoInicial, request.quantidadeParcelas());
+
+    if (request.gastoId() != null) {
+      final var gasto = gastoService.buscarAvulsoPorId(request.gastoId());
+
+      gasto.tornarParcela(compra, 1);
+      compra.getParcelas().add(gasto);
+    }
 
     parcelamentoComponent.gerarParcelas(compra, request.quantidadeParcelas());
     compra.getParcelas().forEach(parcela -> parcela.marcarRealizado(request.estaRealizada()));

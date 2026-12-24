@@ -43,8 +43,8 @@ public class ParcelamentoComponent {
   }
 
   public void gerarParcelas(CompraParcelada compra, int quantidade) {
-    for (int indice = 0; indice < quantidade; indice++) {
-      compra.getParcelas().add(Gasto.parcela(compra, indice + 1));
+    for (int numero = compra.getParcelas().size() + 1; numero <= quantidade; numero++) {
+      compra.getParcelas().add(Gasto.parcela(compra, numero));
     }
 
     recalcularValores(compra);

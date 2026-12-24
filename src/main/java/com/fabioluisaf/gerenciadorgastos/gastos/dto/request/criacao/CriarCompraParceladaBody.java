@@ -27,7 +27,8 @@ public record CriarCompraParceladaBody(
     @JsonDeserialize(using = PeriodoDeserializer.class) YearMonth faturaPeriodo,
     @Size(max = 255) String descricao,
     List<@NotNull @PositiveOrZero @Digits(integer = 17, fraction = 2) BigDecimal> valoresParcelas,
-    Boolean realizado) {
+    Boolean realizado,
+    UUID gastoId) {
   public CriarCompraParceladaBody(
       LocalDate data,
       String nome,
@@ -48,6 +49,7 @@ public record CriarCompraParceladaBody(
         faturaPeriodo,
         descricao,
         valoresParcelas,
+        null,
         null);
   }
 

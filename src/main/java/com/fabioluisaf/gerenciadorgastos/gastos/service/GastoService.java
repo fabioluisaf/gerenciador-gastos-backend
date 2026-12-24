@@ -44,11 +44,19 @@ public class GastoService {
     return gastoRepository.findById(id).orElseThrow(EntityNotFoundException::new);
   }
 
+  public Gasto buscarAvulsoPorId(UUID id) {
+    final var gasto = buscarPorId(id);
+
+    if (gasto.ehParcela()) {
+      throw new ParcelaOperacaoInvalidaException();
+    }
+
+    return gasto;
+  }
+
   @Transactional
   public Gasto atualizar(UUID id, AtualizarGastoBody request) {
-    final var entidade = buscarPorId(id);
-
-    validarGastoAvulso(entidade);
+    final var entidade = buscarAvulsoPorId(id);
 
     aplicarMetodoPagamentoEFatura(
         entidade,
@@ -71,15 +79,7 @@ public class GastoService {
 
   @Transactional
   public void excluir(UUID id) {
-    final var gasto = buscarPorId(id);
-    validarGastoAvulso(gasto);
-    gastoRepository.delete(gasto);
-  }
-
-  private void validarGastoAvulso(Gasto gasto) {
-    if (gasto.getCompraParcelada() != null) {
-      throw new ParcelaOperacaoInvalidaException();
-    }
+    gastoRepository.delete(buscarAvulsoPorId(id));
   }
 
   private void aplicarMetodoPagamentoEFatura(

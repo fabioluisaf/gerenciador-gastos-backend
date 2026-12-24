@@ -70,7 +70,7 @@ public class PrevisaoService {
         gastos.stream()
             .filter(gasto -> YearMonth.from(dataReferencia(gasto)).equals(periodo))
             .toList();
-    final Predicate<Gasto> parcela = gasto -> gasto.getCompraParcelada() != null;
+    final Predicate<Gasto> parcela = Gasto::ehParcela;
     final var parcelas = somar(doMes, parcela);
     final var realizado = somar(doMes, parcela.negate().and(Gasto::isRealizado));
     final var avulsoPlanejado = parcela.negate().and(gasto -> !gasto.isRealizado());

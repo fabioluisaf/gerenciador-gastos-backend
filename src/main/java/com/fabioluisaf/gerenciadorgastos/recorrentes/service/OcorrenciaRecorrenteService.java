@@ -62,7 +62,7 @@ public class OcorrenciaRecorrenteService {
     final var recorrente = bloquear(recorrenteId);
     final var gasto = gastoService.buscarPorId(gastoId);
 
-    if (!gasto.isRealizado() || gasto.getCompraParcelada() != null) {
+    if (!gasto.isRealizado() || gasto.ehParcela()) {
       throw new RecorrenteInvalidoException("GASTO_NAO_PODE_SER_VINCULADO");
     }
     if (ocorrenciaRepository.existsByGastoId(gastoId)) {

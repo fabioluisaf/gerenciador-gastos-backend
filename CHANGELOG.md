@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.13.0
+- `POST /compras-parceladas` aceita `gastoId`: o gasto à vista informado vira a primeira parcela da compra, com o mesmo id e o vínculo com o recorrente, e as outras parcelas são criadas. Recusa se o gasto já for parcela. Sem mudança no banco.
+
 ## 2.12.0
 - Os gastos das listagens, da criação e da edição trazem `recorrente`: verdadeiro quando o gasto foi lançado por um recorrente ou vinculado a uma data dele. Vale também para os que já existem. Excluir o recorrente desfaz o vínculo, e o gasto volta a ser comum. Sem mudança no banco.
 

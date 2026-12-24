@@ -3,6 +3,7 @@ package com.fabioluisaf.gerenciadorgastos.gastos.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -15,8 +16,11 @@ import static org.mockito.Mockito.when;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarCompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarCompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.PagamentoInvalidoException;
+import com.fabioluisaf.gerenciadorgastos.gastos.exception.ParcelaOperacaoInvalidaException;
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.ValoresParcelasInvalidosException;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.DadosGasto;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.MetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
@@ -41,6 +45,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 class CompraParceladaServiceTest {
 
   private CompraParceladaRepository repository;
+  private GastoRepository gastoRepository;
   private MetodoPagamentoRepository metodoPagamentoRepository;
   private FaturaRepository faturaRepository;
   private CompraParceladaService service;
@@ -51,6 +56,7 @@ class CompraParceladaServiceTest {
   @BeforeEach
   void configurar() {
     repository = mock(CompraParceladaRepository.class);
+    gastoRepository = mock(GastoRepository.class);
     metodoPagamentoRepository = mock(MetodoPagamentoRepository.class);
     final var metodoPagamentoService =
         new MetodoPagamentoService(
@@ -75,7 +81,8 @@ class CompraParceladaServiceTest {
             repository,
             metodoPagamentoService,
             new ParcelamentoComponent(faturaService),
-            faturaService);
+            faturaService,
+            new GastoService(gastoRepository, metodoPagamentoService, faturaService));
     when(repository.save(any(CompraParcelada.class)))
         .thenAnswer(invocacao -> invocacao.getArgument(0));
     when(repository.saveAndFlush(any(CompraParcelada.class)))
@@ -96,6 +103,68 @@ class CompraParceladaServiceTest {
     IdsTeste.definir(compra, id);
     compra.getParcelas().forEach(parcela -> IdsTeste.definir(parcela, UUID.randomUUID()));
     when(repository.findById(id)).thenReturn(Optional.of(compra));
+  }
+
+  @Test
+  void parcelaUmGastoAvulsoMantendoOComoPrimeiraParcela() {
+    final var gasto =
+        new Gasto(
+            new DadosGasto(
+                LocalDate.of(2024, 1, 10),
+                "Antigo",
+                BigDecimal.TEN,
+                "Lazer",
+                null,
+                false,
+                "Grupo"));
+    final var gastoId = UUID.randomUUID();
+    gasto.planejarNoMes(YearMonth.of(2024, 1));
+    when(gastoRepository.findById(gastoId)).thenReturn(Optional.of(gasto));
+
+    final var criada = service.criar(corpoDeParcelamento(gastoId));
+
+    assertEquals(3, criada.getParcelas().size());
+    assertSame(gasto, criada.getParcelas().getFirst());
+    assertSame(criada, gasto.getCompraParcelada());
+    assertEquals(1, gasto.getNumeroParcela());
+    assertEquals("Compra", gasto.getNome());
+    assertEquals(new BigDecimal("33.34"), gasto.getValor());
+    assertEquals(LocalDate.of(2024, 1, 31), gasto.getData());
+    assertTrue(gasto.isRealizado());
+    assertNull(gasto.getGrupoPlanejamento());
+    assertNull(gasto.getMesPlanejado());
+    assertEquals(
+        List.of(1, 2, 3), criada.getParcelas().stream().map(Gasto::getNumeroParcela).toList());
+  }
+
+  @Test
+  void recusaParcelarUmaParcelaOuUmGastoInexistente() {
+    final var parcela = compra.getParcelas().getFirst();
+    final var inexistente = UUID.randomUUID();
+    when(gastoRepository.findById(parcela.getId())).thenReturn(Optional.of(parcela));
+    when(gastoRepository.findById(inexistente)).thenReturn(Optional.empty());
+
+    assertThrows(
+        ParcelaOperacaoInvalidaException.class,
+        () -> service.criar(corpoDeParcelamento(parcela.getId())));
+    assertThrows(
+        EntityNotFoundException.class, () -> service.criar(corpoDeParcelamento(inexistente)));
+    assertEquals(3, compra.getParcelas().size());
+  }
+
+  private CriarCompraParceladaBody corpoDeParcelamento(UUID gastoId) {
+    return new CriarCompraParceladaBody(
+        LocalDate.of(2024, 1, 31),
+        "Compra",
+        new BigDecimal("100.00"),
+        3,
+        "Casa",
+        metodoPagamento.getId(),
+        null,
+        null,
+        null,
+        true,
+        gastoId);
   }
 
   @Test
@@ -327,7 +396,8 @@ class CompraParceladaServiceTest {
                 null,
                 null,
                 null,
-                false));
+                false,
+                null));
 
     assertEquals(3, planejada.getParcelas().size());
     assertTrue(planejada.getParcelas().stream().noneMatch(parcela -> parcela.isRealizado()));

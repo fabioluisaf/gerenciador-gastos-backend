@@ -83,10 +83,20 @@ public class Gasto extends EntidadeDaConta {
     final var parcela = new Gasto();
 
     parcela.realizado = true;
-    parcela.compraParcelada = compra;
-    parcela.numeroParcela = numero;
+    parcela.tornarParcela(compra, numero);
 
     return parcela;
+  }
+
+  public void tornarParcela(CompraParcelada compra, int numero) {
+    compraParcelada = compra;
+    numeroParcela = numero;
+    grupoPlanejamento = null;
+    mesPlanejado = null;
+  }
+
+  public boolean ehParcela() {
+    return compraParcelada != null;
   }
 
   public void alterar(DadosGasto dados) {
