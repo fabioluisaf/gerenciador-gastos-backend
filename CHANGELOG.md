@@ -123,6 +123,11 @@
 - `GET /metodos-pagamento/uso` devolve quantos gastos cada método de pagamento tem, contando cada compra parcelada uma vez; métodos sem gastos não aparecem.
 - Gastos avulsos aceitam valor negativo, para registrar estornos; eles abatem dos totais e da fatura. Compras parceladas continuam só com valores positivos ou zero.
 
+## 1.4.10
+- Primeira versão publicada como imagem Docker: `Dockerfile`, `compose.yaml` e `.env.example` para subir a API com o Postgres.
+- Configuração separada nos perfis `dev` e `prod`.
+- Workflows Pipeline (testes e imagem no GHCR) e Release (publica no prod), os dois disparados a partir de uma tag. Sem mudança na API nem no banco.
+
 ## 1.4.9
 - Valores personalizados por parcela também na criação, com validação da soma.
 - Recálculo automático das parcelas ao atualizar a compra sem informar valores individuais.
