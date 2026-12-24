@@ -1,11 +1,10 @@
 package com.fabioluisaf.gerenciadorgastos.gastos.controller;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarGastoBody;
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.BuscarGastosPorIntervaloUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarGastosUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarPeriodosUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarTotaisUrlParams;
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.detalhe.GastoResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.listagem.GastoResumidoResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.listagem.PeriodoComGastosResponse;
@@ -46,7 +45,7 @@ public class GastoController {
 
   @PostMapping
   public ResponseEntity<ApiResponse<GastoResumidoResponse>> criar(
-      @Valid @RequestBody CriarGastoBody request) {
+      @Valid @RequestBody GastoBody request) {
     final var gasto = gastoService.criar(request);
 
     return presenter.apresentarCriado(gasto.getId(), GastoResumidoResponse.from(gasto));
@@ -123,7 +122,7 @@ public class GastoController {
 
   @PutMapping("/{id}")
   public ApiResponse<GastoResumidoResponse> atualizar(
-      @PathVariable UUID id, @Valid @RequestBody AtualizarGastoBody request) {
+      @PathVariable UUID id, @Valid @RequestBody GastoBody request) {
 
     return presenter.apresentar(GastoResumidoResponse.from(gastoService.atualizar(id, request)));
   }

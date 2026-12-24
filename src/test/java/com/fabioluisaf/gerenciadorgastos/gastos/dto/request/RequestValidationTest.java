@@ -4,10 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarCompraParceladaBody;
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarGastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarMetodoPagamentoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarCompraParceladaBody;
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarMetodoPagamentoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
@@ -40,18 +38,7 @@ class RequestValidationTest {
 
     for (final var request :
         List.of(
-            new CriarGastoBody(
-                LocalDate.of(2026, 1, 1),
-                nome,
-                valor,
-                "Casa",
-                metodoPagamentoId,
-                null,
-                descricao,
-                false,
-                null,
-                null),
-            new AtualizarGastoBody(
+            new GastoBody(
                 LocalDate.of(2026, 1, 1),
                 nome,
                 valor,
@@ -99,22 +86,7 @@ class RequestValidationTest {
     assertTrue(
         validator
             .validate(
-                new CriarGastoBody(
-                    data,
-                    "Estorno",
-                    estorno,
-                    "Casa",
-                    metodoPagamentoId,
-                    null,
-                    null,
-                    true,
-                    null,
-                    null))
-            .isEmpty());
-    assertTrue(
-        validator
-            .validate(
-                new AtualizarGastoBody(
+                new GastoBody(
                     data,
                     "Estorno",
                     estorno,
@@ -154,20 +126,7 @@ class RequestValidationTest {
     final var metodoPagamentoId = UUID.randomUUID();
 
     assertViolacoes(
-        new CriarGastoBody(
-            LocalDate.of(2026, 1, 1),
-            nomeLongo,
-            new BigDecimal("1.001"),
-            "Casa",
-            metodoPagamentoId,
-            null,
-            descricaoLonga,
-            false,
-            null,
-            null),
-        Set.of("nome", "valor", "descricao"));
-    assertViolacoes(
-        new AtualizarGastoBody(
+        new GastoBody(
             LocalDate.of(2026, 1, 1),
             nomeLongo,
             new BigDecimal("1.001"),
@@ -266,18 +225,7 @@ class RequestValidationTest {
 
     for (final var request :
         List.of(
-            new CriarGastoBody(
-                null,
-                "Aluguel",
-                BigDecimal.TEN,
-                "Casa",
-                metodoPagamentoId,
-                null,
-                null,
-                false,
-                null,
-                null),
-            new AtualizarGastoBody(
+            new GastoBody(
                 null,
                 "Aluguel",
                 BigDecimal.TEN,
@@ -298,22 +246,7 @@ class RequestValidationTest {
     assertTrue(
         validator
             .validate(
-                new CriarGastoBody(
-                    null,
-                    "Viagem",
-                    BigDecimal.TEN,
-                    "Lazer",
-                    metodoPagamentoId,
-                    periodo,
-                    null,
-                    false,
-                    null,
-                    null))
-            .isEmpty());
-    assertTrue(
-        validator
-            .validate(
-                new AtualizarGastoBody(
+                new GastoBody(
                     null,
                     "Viagem",
                     BigDecimal.TEN,

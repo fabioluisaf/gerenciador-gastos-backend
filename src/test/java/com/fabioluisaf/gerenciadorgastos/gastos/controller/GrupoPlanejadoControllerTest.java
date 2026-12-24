@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.GrupoPlanejado;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.ItemGrupoPlanejado;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
@@ -189,9 +189,9 @@ class GrupoPlanejadoControllerTest {
     IdsTeste.definir(metodo, metodoId);
     metodo.setNome("Cartao");
     metodo.setInstituicaoFinanceira(InstituicoesTeste.nubank());
-    when(gastoService.criar(any(CriarGastoBody.class)))
+    when(gastoService.criar(any(GastoBody.class)))
         .thenAnswer(invocacao -> {
-          final CriarGastoBody body = invocacao.getArgument(0);
+          final GastoBody body = invocacao.getArgument(0);
           final var gasto = body.toEntity();
           IdsTeste.definir(gasto, UUID.randomUUID());
           gasto.pagarCom(metodo, null);
@@ -213,7 +213,7 @@ class GrupoPlanejadoControllerTest {
         .andExpect(jsonPath("$.dados[0].realizado").value(false))
         .andExpect(jsonPath("$.dados[1].valor").value(99.90));
 
-    final var captor = ArgumentCaptor.forClass(CriarGastoBody.class);
+    final var captor = ArgumentCaptor.forClass(GastoBody.class);
     verify(gastoService, times(2)).criar(captor.capture());
     final var primeiro = captor.getAllValues().getFirst();
     assertEquals(metodoId, primeiro.metodoPagamentoId());
@@ -226,9 +226,9 @@ class GrupoPlanejadoControllerTest {
   @Test
   void aplicaGrupoNumaData() throws Exception {
     grupoExistente();
-    when(gastoService.criar(any(CriarGastoBody.class)))
+    when(gastoService.criar(any(GastoBody.class)))
         .thenAnswer(invocacao -> {
-          final CriarGastoBody body = invocacao.getArgument(0);
+          final GastoBody body = invocacao.getArgument(0);
           final var gasto = body.toEntity();
           final var pix = MetodoPagamento.criar(TipoMetodoPagamento.PIX, null, null);
           pix.setInstituicaoFinanceira(InstituicoesTeste.caixa());
@@ -248,7 +248,7 @@ class GrupoPlanejadoControllerTest {
         .andExpect(status().isCreated())
         .andExpect(jsonPath("$.dados[0].data").value("05/01/2027"));
 
-    final var captor = ArgumentCaptor.forClass(CriarGastoBody.class);
+    final var captor = ArgumentCaptor.forClass(GastoBody.class);
     verify(gastoService, times(2)).criar(captor.capture());
     assertEquals(LocalDate.of(2027, 1, 5), captor.getValue().data());
     assertNull(captor.getValue().faturaPeriodo());

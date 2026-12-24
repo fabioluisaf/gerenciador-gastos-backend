@@ -1,5 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao;
 
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.DataDeserializer;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoDeserializer;
 import jakarta.validation.Valid;
@@ -23,8 +24,8 @@ public record AplicarGrupoPlanejadoBody(
     return data != null || faturaPeriodo != null;
   }
 
-  public CriarGastoBody gastoPlanejado(ItemGrupoPlanejadoBody item) {
-    return new CriarGastoBody(
+  public GastoBody gastoPlanejado(ItemGrupoPlanejadoBody item) {
+    return new GastoBody(
         data,
         item.nome().strip(),
         item.valor(),

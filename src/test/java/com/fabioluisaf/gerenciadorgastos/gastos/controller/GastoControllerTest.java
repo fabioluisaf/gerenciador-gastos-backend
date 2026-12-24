@@ -17,12 +17,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarGastoBody;
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.BuscarGastosPorIntervaloUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarGastosUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarPeriodosUrlParams;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.consulta.FiltrarTotaisUrlParams;
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.comum.InstituicaoFinanceiraResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.listagem.PeriodoComGastosResponse;
 import com.fabioluisaf.gerenciadorgastos.gastos.dto.response.totalizacao.TotalCategoriaResponse;
@@ -129,8 +128,8 @@ class GastoControllerTest {
         .andExpect(status().isCreated());
     mvc.perform(put("/gastos/{id}", id).contentType(MediaType.APPLICATION_JSON).content(conteudo))
         .andExpect(status().isOk());
-    final var criacao = org.mockito.ArgumentCaptor.forClass(CriarGastoBody.class);
-    final var atualizacao = org.mockito.ArgumentCaptor.forClass(AtualizarGastoBody.class);
+    final var criacao = org.mockito.ArgumentCaptor.forClass(GastoBody.class);
+    final var atualizacao = org.mockito.ArgumentCaptor.forClass(GastoBody.class);
     verify(service).criar(criacao.capture());
     verify(service).atualizar(eq(id), atualizacao.capture());
     org.junit.jupiter.api.Assertions.assertEquals(
@@ -476,7 +475,7 @@ class GastoControllerTest {
   void criaGastoComDataAlternativaERetornaResposta(String data) throws Exception {
     when(service.criar(any()))
         .thenAnswer(invocation -> {
-          final var request = invocation.getArgument(0, CriarGastoBody.class);
+          final var request = invocation.getArgument(0, GastoBody.class);
           final var entidade = request.toEntity();
           IdsTeste.definir(entidade, id);
           entidade.pagarCom(metodoPagamento, null);
@@ -518,7 +517,7 @@ class GastoControllerTest {
                     """
                         .formatted(data, metodoPagamentoId)))
         .andExpect(status().isOk());
-    final var captor = org.mockito.ArgumentCaptor.forClass(AtualizarGastoBody.class);
+    final var captor = org.mockito.ArgumentCaptor.forClass(GastoBody.class);
     verify(service).atualizar(eq(id), captor.capture());
     org.junit.jupiter.api.Assertions.assertEquals(
         LocalDate.of(2026, 2, 15), captor.getValue().data());
@@ -528,7 +527,7 @@ class GastoControllerTest {
   void aceitaDataDeAnoBissexto() throws Exception {
     when(service.criar(any()))
         .thenAnswer(invocation -> {
-          final var request = invocation.getArgument(0, CriarGastoBody.class);
+          final var request = invocation.getArgument(0, GastoBody.class);
           final var entidade = request.toEntity();
           IdsTeste.definir(entidade, id);
           entidade.pagarCom(metodoPagamento, null);
@@ -580,7 +579,7 @@ class GastoControllerTest {
   void criaGastoPlanejadoSemDataNaFaturaEscolhida() throws Exception {
     when(service.criar(any()))
         .thenAnswer(invocation -> {
-          final var request = invocation.getArgument(0, CriarGastoBody.class);
+          final var request = invocation.getArgument(0, GastoBody.class);
           final var entidade = request.toEntity();
           IdsTeste.definir(entidade, id);
           entidade.pagarCom(metodoPagamento, null);
@@ -614,7 +613,7 @@ class GastoControllerTest {
   void criaGastoPlanejadoSemDataNoMesEscolhido() throws Exception {
     when(service.criar(any()))
         .thenAnswer(invocation -> {
-          final var request = invocation.getArgument(0, CriarGastoBody.class);
+          final var request = invocation.getArgument(0, GastoBody.class);
           final var entidade = request.toEntity();
           IdsTeste.definir(entidade, id);
           entidade.pagarCom(metodoPagamento, null);
@@ -657,7 +656,7 @@ class GastoControllerTest {
     when(service.buscarPorId(id)).thenReturn(gasto);
     when(service.atualizar(eq(id), any()))
         .thenAnswer(invocation -> {
-          final var request = invocation.getArgument(1, AtualizarGastoBody.class);
+          final var request = invocation.getArgument(1, GastoBody.class);
           final var atualizado =
               new Gasto(
                   new DadosGasto(

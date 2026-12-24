@@ -1,5 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao;
 
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.CompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.DataDeserializer;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoDeserializer;
 import jakarta.validation.constraints.Digits;
@@ -26,4 +27,10 @@ public record AtualizarCompraParceladaBody(
     @NotNull @Positive @Max(1000) Integer quantidadeParcelas,
     @NotNull @JsonDeserialize(using = DataDeserializer.class) LocalDate data,
     List<@NotNull @PositiveOrZero @Digits(integer = 17, fraction = 2) BigDecimal> valoresParcelas,
-    @NotNull Boolean realizado) {}
+    @NotNull Boolean realizado)
+    implements CompraParceladaBody {
+  @Override
+  public boolean estaRealizada() {
+    return realizado;
+  }
+}

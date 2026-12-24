@@ -1,5 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao;
 
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.CompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.DataDeserializer;
 import com.fabioluisaf.gerenciadorgastos.shared.serialization.PeriodoDeserializer;
@@ -28,7 +29,8 @@ public record CriarCompraParceladaBody(
     @Size(max = 255) String descricao,
     List<@NotNull @PositiveOrZero @Digits(integer = 17, fraction = 2) BigDecimal> valoresParcelas,
     Boolean realizado,
-    UUID gastoId) {
+    UUID gastoId)
+    implements CompraParceladaBody {
   public CriarCompraParceladaBody(
       LocalDate data,
       String nome,
@@ -53,6 +55,7 @@ public record CriarCompraParceladaBody(
         null);
   }
 
+  @Override
   public boolean estaRealizada() {
     return realizado == null || realizado;
   }

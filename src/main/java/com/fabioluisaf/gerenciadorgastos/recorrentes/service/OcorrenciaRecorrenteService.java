@@ -1,6 +1,6 @@
 package com.fabioluisaf.gerenciadorgastos.recorrentes.service;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
 import com.fabioluisaf.gerenciadorgastos.gastos.service.GastoService;
 import com.fabioluisaf.gerenciadorgastos.recorrentes.dto.LancarOcorrenciaBody;
@@ -76,7 +76,7 @@ public class OcorrenciaRecorrenteService {
 
   private Gasto criarGasto(GastoRecorrente recorrente, BigDecimal valor, LocalDate data) {
     return gastoService.criar(
-        new CriarGastoBody(
+        new GastoBody(
             data,
             recorrente.getNome(),
             valor,

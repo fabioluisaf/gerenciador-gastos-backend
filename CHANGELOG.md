@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.13.1
+- Limpeza interna: criar e atualizar compra parcelada seguem o mesmo roteiro, e criar e atualizar gasto usam o mesmo corpo de requisição. Sem mudança na API nem no banco.
+
 ## 2.13.0
 - `POST /compras-parceladas` aceita `gastoId`: o gasto à vista informado vira a primeira parcela da compra, com o mesmo id e o vínculo com o recorrente, e as outras parcelas são criadas. Recusa se o gasto já for parcela. Sem mudança no banco.
 

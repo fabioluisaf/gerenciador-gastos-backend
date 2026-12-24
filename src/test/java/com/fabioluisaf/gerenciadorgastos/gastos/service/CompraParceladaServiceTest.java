@@ -79,9 +79,7 @@ class CompraParceladaServiceTest {
     service =
         new CompraParceladaService(
             repository,
-            metodoPagamentoService,
-            new ParcelamentoComponent(faturaService),
-            faturaService,
+            new ParcelamentoComponent(metodoPagamentoService, faturaService),
             new GastoService(gastoRepository, metodoPagamentoService, faturaService));
     when(repository.save(any(CompraParcelada.class)))
         .thenAnswer(invocacao -> invocacao.getArgument(0));

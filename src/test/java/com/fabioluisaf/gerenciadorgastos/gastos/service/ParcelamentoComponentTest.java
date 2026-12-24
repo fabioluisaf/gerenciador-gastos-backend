@@ -4,12 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarCompraParceladaBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.Gasto;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.Fatura;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.InstituicoesTeste;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.MetodoPagamento;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.TipoMetodoPagamento;
+import com.fabioluisaf.gerenciadorgastos.gastos.model.pagamento.metodos.Credito;
 import com.fabioluisaf.gerenciadorgastos.shared.model.IdsTeste;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -39,11 +41,26 @@ class ParcelamentoComponentTest {
     final var parcelas = List.of(primeira, segunda);
     final var compra = new CompraParcelada();
     compra.getParcelas().addAll(parcelas);
-    final var component = new ParcelamentoComponent(faturaService);
-    final var faturas = component.obterFaturas(metodo, YearMonth.of(2024, 1), 2);
+    final var metodoPagamentoService = mock(MetodoPagamentoService.class);
+    final var dados =
+        new CriarCompraParceladaBody(
+            LocalDate.of(2024, 1, 31),
+            "Compra",
+            new BigDecimal("2"),
+            2,
+            "Casa",
+            metodo.getId(),
+            null,
+            null,
+            List.of(BigDecimal.ONE, BigDecimal.ONE));
+    when(metodoPagamentoService.buscarCreditoPorId(
+            metodo.getId(), "COMPRA_PARCELADA_EXIGE_CREDITO"))
+        .thenReturn((Credito) metodo);
+    when(faturaService.resolverPeriodo(metodo, dados.data(), null))
+        .thenReturn(YearMonth.of(2024, 1));
+    final var component = new ParcelamentoComponent(metodoPagamentoService, faturaService);
 
-    component.aplicarDados(
-        compra, LocalDate.of(2024, 1, 31), "Compra", "Casa", metodo, faturas, null);
+    component.aplicar(compra, component.planejar(dados));
 
     assertSame(metodo, primeira.getMetodoPagamento());
     assertSame(metodo, segunda.getMetodoPagamento());

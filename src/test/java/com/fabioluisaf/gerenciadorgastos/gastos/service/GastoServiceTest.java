@@ -10,8 +10,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.atualizacao.AtualizarGastoBody;
-import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.criacao.CriarGastoBody;
+import com.fabioluisaf.gerenciadorgastos.gastos.dto.request.GastoBody;
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.PagamentoInvalidoException;
 import com.fabioluisaf.gerenciadorgastos.gastos.exception.ParcelaOperacaoInvalidaException;
 import com.fabioluisaf.gerenciadorgastos.gastos.model.CompraParcelada;
@@ -64,16 +63,16 @@ class GastoServiceTest {
     when(repository.save(any(Gasto.class))).thenAnswer(invocacao -> invocacao.getArgument(0));
 
     final var explicito =
-        new CriarGastoBody(
+        new GastoBody(
             null, "Compra", BigDecimal.TEN, "Casa", metodoId, periodo, null, false, null, null);
     assertSame(fatura, service.criar(explicito).getFatura());
     final var sugerido =
-        new CriarGastoBody(
+        new GastoBody(
             data, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, true, null, null);
     assertSame(fatura, service.criar(sugerido).getFatura());
 
     final var semPeriodo =
-        new CriarGastoBody(
+        new GastoBody(
             null, "Compra", BigDecimal.TEN, "Casa", metodoId, null, null, false, null, null);
     assertEquals(
         "FATURA_OBRIGATORIA_SEM_DATA_DA_COMPRA",
@@ -94,7 +93,7 @@ class GastoServiceTest {
     when(repository.save(any(Gasto.class))).thenAnswer(invocacao -> invocacao.getArgument(0));
 
     final var semData =
-        new CriarGastoBody(
+        new GastoBody(
             null,
             "Presente",
             BigDecimal.TEN,
@@ -108,7 +107,7 @@ class GastoServiceTest {
     assertEquals(mes, service.criar(semData).getMesPlanejado());
 
     final var comData =
-        new CriarGastoBody(
+        new GastoBody(
             LocalDate.of(2027, 1, 5),
             "Presente",
             BigDecimal.TEN,
@@ -125,7 +124,7 @@ class GastoServiceTest {
     final var creditoId = UUID.randomUUID();
     when(metodoPagamentoService.buscarEntidadePorId(creditoId)).thenReturn(credito);
     final var noCredito =
-        new CriarGastoBody(
+        new GastoBody(
             null, "Presente", BigDecimal.TEN, "Casa", creditoId, null, null, false, null, mes);
     assertEquals(
         "MES_PLANEJADO_APENAS_FORA_DO_CREDITO",
@@ -136,7 +135,7 @@ class GastoServiceTest {
   @Test
   void criaGastoComDadosDaRequisicao() {
     final var request =
-        new CriarGastoBody(
+        new GastoBody(
             LocalDate.of(2026, 12, 5),
             "Mercado",
             new BigDecimal("25.50"),
@@ -170,7 +169,7 @@ class GastoServiceTest {
     when(repository.findById(id)).thenReturn(Optional.of(gasto));
     when(repository.save(gasto)).thenReturn(gasto);
     final var request =
-        new AtualizarGastoBody(
+        new GastoBody(
             LocalDate.of(2026, 2, 16),
             "Novo",
             BigDecimal.ZERO,
