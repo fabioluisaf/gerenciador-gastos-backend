@@ -49,6 +49,8 @@ services:
       BACKEND_URL: http://gastos-api:8080
       # Back dos alongamentos rodando fora deste compose (IDE ou compose do alongamentos-backend na 8081)
       ALONGAMENTOS_URL: http://host.docker.internal:8081
+      # Back dos abastecimentos rodando fora deste compose (IDE ou compose do abastecimentos-backend na 8083)
+      ABASTECIMENTOS_URL: http://host.docker.internal:8083
     ports:
       - "${WEB_PORTA_HOST:-4200}:8080"
     depends_on:
